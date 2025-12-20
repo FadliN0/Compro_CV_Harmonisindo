@@ -1,0 +1,9 @@
+# robots.txt untuk harmonisindojayapart.com
+
+User-agent: *
+Allow: /
+Disallow: /admin/
+Disallow: /private/
+
+# Sitemap
+Sitemap: https://harmonisindojayapart.com/sitemap.xml
