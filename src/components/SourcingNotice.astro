@@ -1,0 +1,29 @@
+---
+import Icon from './Icon.astro';
+import site from '../data/site.json';
+
+interface Props {
+  context?: 'product' | 'brand' | 'catalog';
+  brandName?: string;
+}
+
+const { context = 'product', brandName } = Astro.props;
+
+const noticeText =
+  context === 'brand' && brandName
+    ? `Part ${brandName} yang tampil di halaman ini adalah contoh yang pernah di-supply oleh ${site.companyName}. Sebagai distributor sourcing tanpa stok gudang tetap, kami dapat membantu mencarikan part ${brandName} lainnya maupun alternatif brand lain sesuai permintaan Anda. Silakan tanyakan ketersediaan via WhatsApp.`
+    : `Part dan brand yang tampil di halaman ini adalah contoh yang pernah di-supply oleh ${site.companyName}, bukan klaim stok tetap maupun brand eksklusif. Brand lain serta pilihan genuine atau non-genuine/OEM dapat kami bantu carikan sesuai permintaan Anda — silakan tanyakan ketersediaan via WhatsApp.`;
+---
+
+<aside
+  aria-label="Catatan sourcing dan ketersediaan"
+  class="rounded-xl border border-primary/40 bg-primary/5 p-5 mb-10 flex items-start gap-4"
+>
+  <div class="w-10 h-10 rounded-lg bg-primary/15 text-secondary flex items-center justify-center shrink-0 mt-0.5">
+    <Icon name="info" class="h-5 w-5" />
+  </div>
+  <div class="text-sm text-gray-700 leading-relaxed">
+    <p class="font-bold text-secondary mb-1">Catatan Pengadaan (Sourcing)</p>
+    <p>{noticeText}</p>
+  </div>
+</aside>

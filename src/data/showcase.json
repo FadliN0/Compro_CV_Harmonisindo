@@ -1,0 +1,56 @@
+[
+  {
+    "title": "Alternator",
+    "subtitle": "Dinamo Pengisian & Starter",
+    "image": "/assets/product/alternator.jpg",
+    "alt": "Alternator - Dinamo Pengisian Alat Berat"
+  },
+  {
+    "title": "Engine System",
+    "subtitle": "Mesin & Komponen Utama",
+    "image": "/assets/product/engine.jpg",
+    "alt": "Engine - Mesin Alat Berat"
+  },
+  {
+    "title": "Filter",
+    "subtitle": "Oil Filter, Air Filter, Fuel Filter",
+    "image": "/assets/product/filter.png",
+    "alt": "Filter - Filter Oli, Solar, dan Udara"
+  },
+  {
+    "title": "Flow Meter",
+    "subtitle": "Alat Ukur Aliran Fluida",
+    "image": "/assets/product/FLOWMETER.webp",
+    "alt": "Flow Meter - Alat Ukur Aliran"
+  },
+  {
+    "title": "Head Lamp",
+    "subtitle": "Lampu Depan Alat Berat",
+    "image": "/assets/product/head_lamp_mitshubisi.jpg",
+    "alt": "Head Lamp Alat Berat"
+  },
+  {
+    "title": "High Bay Lamp",
+    "subtitle": "Lampu Industri LED",
+    "image": "/assets/product/highbay.webp",
+    "alt": "High Bay Lamp - Lampu Industri"
+  },
+  {
+    "title": "Hydraulic System",
+    "subtitle": "Pump, Hose, Cylinder",
+    "image": "/assets/product/Hydraulic-system.webp",
+    "alt": "Hydraulic System - Sistem Hidrolik"
+  },
+  {
+    "title": "Turbocharger",
+    "subtitle": "Turbo & Supercharger",
+    "image": "/assets/product/turbocharge.jpeg",
+    "alt": "Turbocharger - Turbo Mesin"
+  },
+  {
+    "title": "Undercarriage",
+    "subtitle": "Track Link, Roller, Sprocket",
+    "image": "/assets/product/undercarriage.webp",
+    "alt": "Undercarriage - Roda dan Track"
+  }
+]

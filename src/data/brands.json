@@ -1,0 +1,62 @@
+[
+  {
+    "slug": "komatsu",
+    "name": "Komatsu",
+    "logo": "/assets/vendor/komatsu.png"
+  },
+  {
+    "slug": "cat",
+    "name": "CAT (Caterpillar)",
+    "logo": "/assets/vendor/CAT.png"
+  },
+  {
+    "slug": "bobcat",
+    "name": "Bobcat",
+    "logo": "/assets/vendor/bobcat.png"
+  },
+  {
+    "slug": "bomag",
+    "name": "Bomag",
+    "logo": "/assets/vendor/bomag.png"
+  },
+  {
+    "slug": "cummins",
+    "name": "Cummins",
+    "logo": "/assets/vendor/cummins.png"
+  },
+  {
+    "slug": "weichai",
+    "name": "Weichai",
+    "logo": "/assets/vendor/weichai.png"
+  },
+  {
+    "slug": "mercedes-benz",
+    "name": "Mercedes-Benz",
+    "logo": "/assets/vendor/mercedes.png"
+  },
+  {
+    "slug": "liebherr",
+    "name": "Liebherr",
+    "logo": "/assets/vendor/liebherr.png"
+  },
+  {
+    "slug": "scania",
+    "name": "Scania",
+    "logo": "/assets/vendor/Scania.png"
+  },
+  {
+    "slug": "mitsubishi",
+    "name": "Mitsubishi",
+    "logo": "/assets/vendor/mitsubishi.png"
+  },
+  {
+    "slug": "hitachi",
+    "name": "Hitachi",
+    "logo": "/assets/vendor/hitaci.png"
+  },
+  {
+    "slug": "liugong",
+    "name": "LiuGong",
+    "logo": "/assets/vendor/liugong.png"
+  }
+]

@@ -1,0 +1,178 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SourcingNotice from '../../components/SourcingNotice.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import products from '../../data/products.json';
+import catalogPages from '../../data/catalogPages.json';
+
+export function getStaticPaths() {
+  return catalogPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const pageProducts = products.filter((p) => page.partCodes.includes(p.partCode));
+const isCategoryRoot = page.slug === page.categoryRootSlug;
+const relatedPages = catalogPages.filter(
+  (p) => page.relatedSlugs.includes(p.slug) && p.slug !== page.categoryRootSlug
+);
+const canonicalPath = `/produk/${page.slug}/`;
+
+const breadcrumbItems = isCategoryRoot
+  ? [
+      { label: 'Beranda', href: '/' },
+      { label: 'Produk', href: '/produk/' },
+      { label: page.h1 },
+    ]
+  : [
+      { label: 'Beranda', href: '/' },
+      { label: 'Produk', href: '/produk/' },
+      { label: page.categoryName, href: `/produk/${page.categoryRootSlug}/` },
+      { label: page.h1 },
+    ];
+
+const orderWaMessage = `Halo ${site.companyName}, saya ingin menanyakan ketersediaan dan penawaran untuk ${page.h1} (${page.partCodes.join(', ')}).`;
+
+// Note: No `availability` property in Offer schema — company is a sourcing distributor without fixed stock.
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: page.h1,
+  url: new URL(canonicalPath, site.website).toString(),
+  numberOfItems: pageProducts.length,
+  itemListElement: pageProducts.map((product, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Product',
+      name: product.displayName,
+      sku: product.partCode,
+      mpn: product.partCode,
+      ...(product.brand
+        ? { brand: { '@type': 'Brand', name: product.brand } }
+        : {}),
+      offers: {
+        '@type': 'Offer',
+        seller: {
+          '@type': 'Organization',
+          name: site.companyName,
+        },
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonicalPath={canonicalPath}
+  schema={itemListSchema}
+>
+  <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Breadcrumb items={breadcrumbItems} />
+
+    <!-- 1. H1 & Paragraf Pembuka -->
+    <header class="mb-8">
+      <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">
+        {page.categoryName}
+      </p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
+        {page.h1}
+      </h1>
+      <p class="text-gray-600 max-w-3xl leading-relaxed">
+        {page.intro}
+      </p>
+    </header>
+
+    <!-- Catatan Sourcing Standar -->
+    <SourcingNotice context="product" />
+
+    <!-- 2. Daftar Contoh Part -->
+    <section aria-labelledby="parts-list-heading" class="mb-14">
+      <h2 id="parts-list-heading" class="text-2xl font-bold text-secondary mb-6">
+        Contoh Part yang Pernah Di-Supply ({pageProducts.length})
+      </h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {pageProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </section>
+
+    <!-- 3. Blok Cara Memesan -->
+    <section
+      aria-labelledby="how-to-order-heading"
+      class="bg-secondary text-white rounded-xl p-8 md:p-10 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10 shadow-xl"
+    >
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30">
+            <Icon name="shield-check" class="h-3.5 w-3.5" />
+            <span>Opsi Genuine &amp; Non-Genuine/OEM</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-gray-200">
+            <Icon name="building" class="h-3.5 w-3.5 text-primary" />
+            <span>Sourcing Multi-Brand · Jakarta Barat</span>
+          </span>
+        </div>
+        <h2 id="how-to-order-heading" class="text-2xl font-bold text-primary mb-2">
+          Cara Memesan {page.h1}
+        </h2>
+        <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+          Kirimkan part code ({page.partCodes.join(', ')}) atau nomor part lain yang Anda cari beserta jumlah kebutuhan dan preferensi brand (genuine atau non-genuine/OEM). Tim kami akan membantu mengecek ketersediaan dan menyiapkan penawaran.
+        </p>
+      </div>
+      <WhatsAppCTA
+        label="Tanyakan Ketersediaan via WhatsApp"
+        message={orderWaMessage}
+        variant="primary"
+        class="shrink-0"
+      />
+    </section>
+
+    <!-- 4. Internal Link ke Kategori Induk & Halaman Terkait -->
+    <section aria-labelledby="related-pages-heading" class="bg-white rounded-xl border border-gray-200 p-8 mb-6 shadow-sm">
+      <h2 id="related-pages-heading" class="text-xl font-bold text-secondary mb-4">
+        Kategori &amp; Halaman {page.categoryName} Terkait
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        <a
+          href="/produk/"
+          class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
+        >
+          <span>Semua Kategori Produk</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        {!isCategoryRoot && (
+          <a
+            href={`/produk/${page.categoryRootSlug}/`}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
+          >
+            <span>Semua {page.categoryName}</span>
+            <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+          </a>
+        )}
+        {relatedPages.map((rel) => (
+          <a
+            href={`/produk/${rel.slug}/`}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
+          >
+            <span>{rel.h1}</span>
+            <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <!-- 5. FAQ + Schema FAQPage -->
+    <Faq items={page.faqs} />
+  </div>
+</BaseLayout>

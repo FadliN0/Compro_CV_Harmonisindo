@@ -1,0 +1,175 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import SourcingNotice from '../../components/SourcingNotice.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import Icon, { type IconName } from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import categories from '../../data/categories.json';
+import catalogPages from '../../data/catalogPages.json';
+
+const title = `Katalog Sparepart Alat Berat | ${site.companyName}`;
+const description = `Katalog kategori sparepart alat berat dan material handling ${site.companyName}: filters & consumables, ground engaging tools, material handling, engine parts, hydraulic, undercarriage, dan electrical.`;
+
+const categoryIcons: Record<string, IconName> = {
+  'filters-consumables': 'filter',
+  'ground-engaging-tools': 'wrench',
+  'material-handling': 'layers',
+  'engine-parts': 'cog',
+  hydraulic: 'droplet',
+  undercarriage: 'tracks',
+  electrical: 'zap',
+};
+
+const activeCategoryRoutes: Record<string, { href: string; ctaLabel: string }> = {
+  'filters-consumables': {
+    href: '/produk/filter/',
+    ctaLabel: 'Lihat Contoh Part Filter',
+  },
+  'ground-engaging-tools': {
+    href: '/produk/ground-engaging-tools/',
+    ctaLabel: 'Lihat Contoh Part GET',
+  },
+};
+
+const filterPages = catalogPages.filter((p) => p.categorySlug === 'filters-consumables');
+const getPages = catalogPages.filter((p) => p.categorySlug === 'ground-engaging-tools');
+
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: 'Kategori Sparepart Alat Berat',
+  itemListElement: categories.map((cat, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    name: cat.name,
+    url: new URL(activeCategoryRoutes[cat.slug]?.href ?? '/produk/', site.website).toString(),
+  })),
+};
+---
+
+<BaseLayout title={title} description={description} canonicalPath="/produk/" schema={schema}>
+  <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Breadcrumb
+      items={[
+        { label: 'Beranda', href: '/' },
+        { label: 'Produk' },
+      ]}
+    />
+
+    <header class="mb-8">
+      <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Katalog Produk</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
+        Katalog Sparepart Alat Berat
+      </h1>
+      <p class="text-gray-600 max-w-3xl leading-relaxed">
+        {site.companyName} melayani pengadaan (sourcing) suku cadang alat berat dan material handling dalam opsi genuine maupun non-genuine/OEM untuk kebutuhan konstruksi, pertambangan, dan infrastruktur.
+      </p>
+    </header>
+
+    <SourcingNotice context="catalog" />
+
+    <section aria-labelledby="categories-heading" class="mb-16">
+      <h2 id="categories-heading" class="text-2xl font-bold text-secondary mb-6">Kategori Sparepart</h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {categories.map((cat) => {
+          const activeRoute = activeCategoryRoutes[cat.slug];
+          const iconName = categoryIcons[cat.slug] ?? 'package';
+          return (
+            <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:border-primary hover:shadow-lg transition duration-300 flex flex-col justify-between gap-5 group">
+              <div>
+                <div class="w-12 h-12 rounded-xl bg-primary/10 text-primary flex items-center justify-center mb-4 group-hover:bg-primary group-hover:text-secondary transition duration-300">
+                  <Icon name={iconName} class="h-6 w-6" />
+                </div>
+                <h3 class="text-xl font-bold text-secondary mb-2">{cat.name}</h3>
+                <p class="text-sm text-gray-600 leading-relaxed">{cat.description}</p>
+              </div>
+              {activeRoute ? (
+                <a
+                  href={activeRoute.href}
+                  class="btn-interactive inline-flex items-center justify-center gap-2 rounded-lg bg-secondary text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary hover:text-secondary"
+                >
+                  <span>{activeRoute.ctaLabel}</span>
+                  <Icon name="arrow-right" class="h-4 w-4" />
+                </a>
+              ) : (
+                <WhatsAppCTA
+                  label="Tanyakan Ketersediaan via WhatsApp"
+                  message={`Halo ${site.companyName}, saya ingin menanyakan ketersediaan sparepart kategori ${cat.name}.`}
+                  variant="secondary"
+                  class="w-full text-xs sm:text-sm py-2.5 px-4"
+                />
+              )}
+            </div>
+          );
+        })}
+      </div>
+    </section>
+
+    <div class="space-y-8">
+      <section aria-labelledby="filter-pages-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+            <Icon name="filter" class="h-5 w-5" />
+          </div>
+          <h2 id="filter-pages-heading" class="text-2xl font-bold text-secondary">
+            Halaman Katalog Filters &amp; Consumables
+          </h2>
+        </div>
+        <p class="text-gray-600 text-sm mb-6">
+          Telusuri contoh part yang pernah di-supply berdasarkan jenis filter dan part code:
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {filterPages.map((page) => (
+            <li>
+              <a
+                href={`/produk/${page.slug}/`}
+                class="flex items-center justify-between rounded-xl border border-gray-200 p-4 hover:border-primary hover:bg-gray-50 transition group"
+              >
+                <div>
+                  <span class="font-bold text-secondary block group-hover:text-primary transition">{page.h1}</span>
+                  <span class="text-xs text-gray-500 mt-1 block">
+                    {page.partCodes.length} contoh part code
+                  </span>
+                </div>
+                <Icon name="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-primary transition" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="get-pages-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+            <Icon name="wrench" class="h-5 w-5" />
+          </div>
+          <h2 id="get-pages-heading" class="text-2xl font-bold text-secondary">
+            Halaman Katalog Ground Engaging Tools (GET)
+          </h2>
+        </div>
+        <p class="text-gray-600 text-sm mb-6">
+          Telusuri contoh part cutting edge, ripper point, teeth segment, dan bundel bolt &amp; nut:
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {getPages.map((page) => (
+            <li>
+              <a
+                href={`/produk/${page.slug}/`}
+                class="flex items-center justify-between rounded-xl border border-gray-200 p-4 hover:border-primary hover:bg-gray-50 transition group"
+              >
+                <div>
+                  <span class="font-bold text-secondary block group-hover:text-primary transition">{page.h1}</span>
+                  <span class="text-xs text-gray-500 mt-1 block">
+                    {page.partCodes.length} contoh part code
+                  </span>
+                </div>
+                <Icon name="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-primary transition" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    </div>
+  </div>
+</BaseLayout>

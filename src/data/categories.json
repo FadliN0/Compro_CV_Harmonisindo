@@ -1,0 +1,38 @@
+[
+  {
+    "slug": "filters-consumables",
+    "name": "Filters & Consumables",
+    "description": "Oil filter, fuel filter, air filter, water separator, dan corrosion resistor untuk alat berat."
+  },
+  {
+    "slug": "ground-engaging-tools",
+    "name": "Ground Engaging Tools",
+    "description": "Cutting edge, ripper point, teeth segment, serta bolt dan nut pengikat."
+  },
+  {
+    "slug": "material-handling",
+    "name": "Material Handling",
+    "description": "Suku cadang forklift dan unit material handling seperti oil pump assy, spring assy, shock absorber, bushing, dan cylinder clutch mast.",
+    "deviationNote": "Kategori ke-7 (deviasi dari 6 kategori compro resmi) untuk mengelompokkan 5 part forklift Lampiran A; perlu dikonfirmasi ke klien belakangan."
+  },
+  {
+    "slug": "engine-parts",
+    "name": "Engine Parts",
+    "description": "Komponen mesin utama, turbocharger, dan suku cadang sistem pembakaran."
+  },
+  {
+    "slug": "hydraulic",
+    "name": "Hydraulic",
+    "description": "Pompa hidrolik, hose, seal, dan silinder sistem hidrolik alat berat."
+  },
+  {
+    "slug": "undercarriage",
+    "name": "Undercarriage",
+    "description": "Track link, roller, sprocket, idler, dan komponen kaki-kaki alat berat."
+  },
+  {
+    "slug": "electrical",
+    "name": "Electrical",
+    "description": "Alternator, starter, sensor, lampu kerja, dan komponen kelistrikan."
+  }
+]

@@ -1,0 +1,222 @@
+---
+import site from '../data/site.json';
+
+interface Props {
+  currentPath?: string;
+}
+
+const { currentPath = Astro.url.pathname } = Astro.props;
+
+const navLinks = [
+  { label: 'Beranda', href: '/' },
+  { label: 'Profil', href: '/#about' },
+  { label: 'Produk', href: '/produk/' },
+  { label: 'Klien', href: '/#clients' },
+  { label: 'Hubungi Kami', href: '/#contact', isCta: true },
+];
+
+const isCurrent = (href: string) => {
+  if (href === '/') return currentPath === '/' || currentPath === '/index.html';
+  return !href.startsWith('/#') && currentPath.startsWith(href);
+};
+---
+
+<header class="site-header fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur-md shadow-md transition-shadow duration-300">
+  <div class="header-inner max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between h-20 items-center gap-4">
+    <a href="/" class="site-logo flex items-center gap-3 shrink-0 no-underline">
+      <img
+        src="/assets/logo/logo2.png"
+        alt={`Logo ${site.companyName}`}
+        width="48"
+        height="48"
+        class="h-12 w-auto object-contain"
+      />
+      <span class="flex flex-col">
+        <span class="font-bold text-lg leading-none tracking-tight text-secondary">HARMONISINDO</span>
+        <span class="text-xs font-bold text-primary tracking-widest">JAYA PART</span>
+      </span>
+    </a>
+
+    <nav class="site-nav flex items-center" aria-label="Primary">
+      <button
+        class="menu-button inline-flex items-center gap-2 rounded-md border border-gray-200 px-3 py-2 text-sm font-semibold text-secondary hover:border-primary hover:text-primary transition"
+        type="button"
+        popovertarget="site-menu"
+        popovertargetaction="toggle"
+        aria-controls="site-menu"
+      >
+        <svg aria-hidden="true" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+          <path d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+        <span>Menu</span>
+      </button>
+
+      <ul id="site-menu" class="site-menu" popover="auto">
+        {navLinks.map((link) => (
+          <li>
+            <a
+              href={link.href}
+              aria-current={isCurrent(link.href) ? 'page' : undefined}
+              class={
+                link.isCta
+                  ? 'nav-cta inline-block bg-secondary text-white px-5 py-2.5 rounded hover:bg-primary hover:text-secondary transition font-semibold shadow-sm text-sm whitespace-nowrap'
+                  : 'nav-link block py-2 px-3 text-sm font-semibold text-gray-700 hover:text-primary transition whitespace-nowrap aria-[current=page]:text-secondary aria-[current=page]:underline aria-[current=page]:decoration-primary aria-[current=page]:decoration-2 aria-[current=page]:underline-offset-4'
+              }
+            >
+              {link.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .header-inner > * {
+    flex-shrink: 0;
+  }
+
+  .site-header .menu-button {
+    anchor-name: --menu-button;
+  }
+
+  .site-header .site-menu {
+    position: fixed;
+    inset: auto;
+    inset-block-start: 4.75rem;
+    inset-block-start: anchor(--menu-button bottom);
+    inset-inline-end: 1rem;
+    inline-size: min(80dvw, 20rem);
+    max-inline-size: calc(100dvw - 2rem);
+    block-size: fit-content;
+    max-block-size: calc(100dvh - 6rem);
+    margin-block-start: 0.5rem;
+    padding: 0.75rem;
+    border-radius: 0.75rem;
+    border: 1px solid #e5e7eb;
+    background: #ffffff;
+    box-shadow: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
+    overflow: auto;
+    list-style: none;
+    transform-origin: top right;
+  }
+
+  .site-header .site-menu:is(:popover-open, .\:popover-open) {
+    display: grid;
+    gap: 0.25rem;
+    animation: menu-fade-in 150ms ease-out both;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .site-header .site-menu:is(:popover-open, .\:popover-open) {
+      animation: menu-grow 260ms ease-out both, menu-fade-in 150ms ease-out both;
+      animation: menu-grow 260ms linear(0, 0.45 15%, 1.06 38%, 0.98 62%, 1) both, menu-fade-in 150ms ease-out both;
+    }
+  }
+
+  @keyframes menu-grow {
+    from {
+      scale: 0.92;
+    }
+  }
+
+  @keyframes menu-fade-in {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @supports not selector(:popover-open) {
+    .site-header .site-menu:not(.\:popover-open) {
+      display: none;
+    }
+  }
+
+  .site-header.is-wide .menu-button {
+    display: none;
+  }
+
+  .site-header.is-wide .site-menu {
+    position: static;
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    inline-size: auto;
+    max-inline-size: none;
+    block-size: auto;
+    max-block-size: none;
+    overflow: visible;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .site-header.is-wide .site-menu::backdrop {
+    display: none;
+  }
+
+  .site-header.is-measuring * {
+    transition: none !important;
+  }
+</style>
+
+<script>
+  if (!Object.hasOwn(HTMLElement.prototype, 'popover')) {
+    import('https://unpkg.com/@oddbird/popover-polyfill@latest/dist/popover.min.js');
+  }
+
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const inner = header?.querySelector<HTMLElement>('.header-inner');
+  const menu = header?.querySelector<HTMLElement>('#site-menu');
+
+  if (header && inner && menu) {
+    let lastWidth = inner.clientWidth;
+
+    const updateLayout = (forceMeasure = false) => {
+      const currentWidth = inner.clientWidth;
+      const isWide = header.classList.contains('is-wide');
+      if (!isWide && !forceMeasure && currentWidth <= lastWidth) {
+        lastWidth = currentWidth;
+        return;
+      }
+      lastWidth = currentWidth;
+
+      const wasOpen = menu.matches(':popover-open') || menu.classList.contains(':popover-open');
+      header.classList.add('is-measuring', 'is-wide');
+      menu.removeAttribute('popover');
+
+      const fits = inner.scrollWidth <= inner.clientWidth;
+      if (!fits) {
+        header.classList.remove('is-wide');
+        menu.setAttribute('popover', 'auto');
+        if (wasOpen && typeof menu.showPopover === 'function') {
+          menu.showPopover();
+        }
+      }
+
+      requestAnimationFrame(() => {
+        header.classList.remove('is-measuring');
+      });
+    };
+
+    const observer = new ResizeObserver(() => updateLayout());
+    observer.observe(inner);
+    observer.observe(menu);
+    updateLayout(true);
+
+    menu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        if (!header.classList.contains('is-wide') && typeof menu.hidePopover === 'function') {
+          try {
+            menu.hidePopover();
+          } catch {
+            // Ignore if already closed
+          }
+        }
+      });
+    });
+  }
+</script>

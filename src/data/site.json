@@ -1,0 +1,24 @@
+{
+  "companyName": "CV Harmonisindo Jaya Part",
+  "shortName": "Harmonisindo",
+  "tagline": "Menjadi Mitra Terpercaya untuk Kekuatan dan Keandalan Setiap Proyek",
+  "description": "Distributor sparepart alat berat berkualitas tinggi untuk konstruksi, pertambangan, dan material handling di Jakarta Barat.",
+  "whatsapp": "6287742661813",
+  "whatsappDisplay": "+62 877-4266-1813",
+  "email": "harmonisindojayapart@gmail.com",
+  "website": "https://harmonisindojayapart.com",
+  "address": "SOHO CAPITAL lantai 32 unit 7, Jl. Letjen S. Parman Kav. 28, Tanjung Duren Selatan, Grogol Petamburan, Jakarta Barat",
+  "addressStructured": {
+    "streetAddress": "SOHO CAPITAL lantai 32 unit 7, Jl. Letjen S. Parman Kav. 28, Tanjung Duren Selatan",
+    "addressLocality": "Grogol Petamburan, Jakarta Barat",
+    "addressRegion": "DKI Jakarta",
+    "addressCountry": "ID"
+  },
+  "legalStatus": [
+    "CV Terdaftar",
+    "NPWP Terdaftar",
+    "NIB Terdaftar"
+  ],
+  "instagram": "https://www.instagram.com/cvharmonisindojayapart",
+  "mapEmbedUrl": "https://www.google.com/maps/embed?pb=!3m2!1sid!2sid!4v1766470418349!5m2!1sid!2sid!6m8!1m7!1saXGxabovzXPnPCDRDc8IkA!2m2!1d-6.173897179795421!2d106.7898643445056!3f195.85650705685111!4f20.77029261238802!5f0.7820865974627469"
+}

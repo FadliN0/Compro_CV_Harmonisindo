@@ -1,0 +1,36 @@
+---
+import site from '../data/site.json';
+import Icon from './Icon.astro';
+
+interface Props {
+  label?: string;
+  message?: string;
+  variant?: 'primary' | 'secondary' | 'outline';
+  class?: string;
+}
+
+const {
+  label = 'Tanyakan Ketersediaan via WhatsApp',
+  message = `Halo ${site.companyName}, saya ingin menanyakan ketersediaan sparepart alat berat.`,
+  variant = 'primary',
+  class: className = '',
+} = Astro.props;
+
+const href = `https://wa.me/${site.whatsapp}?text=${encodeURIComponent(message)}`;
+
+const variantClasses: Record<string, string> = {
+  primary: 'bg-primary text-secondary hover:bg-yellow-400 shadow-lg shadow-primary/25',
+  secondary: 'bg-secondary text-white hover:bg-primary hover:text-secondary shadow-md',
+  outline: 'bg-transparent border-2 border-white text-white hover:bg-white hover:text-secondary',
+};
+---
+
+<a
+  href={href}
+  target="_blank"
+  rel="noopener noreferrer"
+  class={`btn-interactive inline-flex items-center justify-center gap-2 rounded-lg px-6 py-3 font-bold ${variantClasses[variant]} ${className}`}
+>
+  <Icon name="whatsapp" class="h-5 w-5" />
+  <span>{label}</span>
+</a>

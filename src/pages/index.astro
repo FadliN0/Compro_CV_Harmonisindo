@@ -1,0 +1,480 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import brands from '../data/brands.json';
+import clients from '../data/clients.json';
+import showcase from '../data/showcase.json';
+---
+
+<BaseLayout
+  title={`${site.companyName} - Distributor Sparepart Alat Berat Terpercaya`}
+  description={site.description}
+  canonicalPath="/"
+>
+  <!-- Hero Section -->
+  <section
+    id="home"
+    class="relative min-h-screen flex items-center justify-center bg-secondary bg-cover bg-center clip-diagonal pt-20"
+    style="background-image: linear-gradient(to right bottom, rgba(17, 24, 39, 0.88), rgba(17, 24, 39, 0.76)), url('https://images.unsplash.com/photo-1581094288338-2314dddb7ece?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80');"
+  >
+    <div class="relative z-10 text-center max-w-5xl px-4 py-16 fade-in-section">
+      <span class="inline-flex items-center gap-2 py-1.5 px-4 rounded-full bg-primary/15 text-primary border border-primary/50 mb-5 text-xs sm:text-sm font-bold tracking-wider uppercase backdrop-blur-xs">
+        <Icon name="shield-check" class="h-4 w-4" />
+        <span>Heavy Equipment Specialist</span>
+      </span>
+      <h1 class="text-4xl md:text-6xl font-extrabold text-white leading-tight mb-6 drop-shadow-lg uppercase tracking-tight">
+        {site.companyName}
+      </h1>
+      <p class="text-lg md:text-2xl text-gray-200 mb-10 max-w-3xl mx-auto font-light italic border-l-4 border-primary pl-4 md:pl-0 md:border-none">
+        "{site.tagline}."
+      </p>
+      <div class="flex flex-col sm:flex-row gap-4 justify-center">
+        <a
+          href="/produk/"
+          class="btn-interactive bg-primary text-secondary px-8 py-4 rounded-lg font-bold hover:bg-yellow-400 shadow-lg shadow-primary/30 inline-flex items-center justify-center gap-2"
+        >
+          <span>Lihat Katalog Produk</span>
+          <Icon name="arrow-right" class="h-5 w-5" />
+        </a>
+        <WhatsAppCTA label="Hubungi Kami" variant="outline" class="px-8 py-4 rounded-lg" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Value Pillars -->
+  <div class="relative -mt-20 z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white rounded-xl shadow-2xl grid grid-cols-1 md:grid-cols-3 border-b-4 border-primary overflow-hidden">
+      <div class="p-8 border-b md:border-b-0 md:border-r border-gray-100 hover:bg-gray-50 transition group">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-secondary transition duration-300">
+          <Icon name="lightbulb" class="h-6 w-6" />
+        </div>
+        <h2 class="text-xl font-bold text-secondary mb-2">Inovasi</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Selalu memperbarui produk dan berinovasi dalam kinerja untuk menawarkan nilai dan kualitas lebih.
+        </p>
+      </div>
+      <div class="p-8 border-b md:border-b-0 md:border-r border-gray-100 hover:bg-gray-50 transition group">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-secondary transition duration-300">
+          <Icon name="users" class="h-6 w-6" />
+        </div>
+        <h2 class="text-xl font-bold text-secondary mb-2">Kerja Tim</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Kolaborasi jujur dan saling percaya untuk memastikan produk dan layanan dengan kualitas terjamin.
+        </p>
+      </div>
+      <div class="p-8 hover:bg-gray-50 transition group">
+        <div class="w-12 h-12 bg-primary/10 rounded-xl flex items-center justify-center text-primary mb-5 group-hover:bg-primary group-hover:text-secondary transition duration-300">
+          <Icon name="handshake" class="h-6 w-6" />
+        </div>
+        <h2 class="text-xl font-bold text-secondary mb-2">Komitmen</h2>
+        <p class="text-sm text-gray-600 leading-relaxed">
+          Bertujuan tinggi pada kualitas, layanan, dan keunggulan yang tercermin dalam setiap pekerjaan kami.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- About Section -->
+  <section id="about" class="py-24 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-2 gap-16 items-start fade-in-section">
+        <div>
+          <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Profil Perusahaan</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-6">Solusi Sparepart &amp; Material Handling</h2>
+          <p class="text-gray-600 mb-6 leading-relaxed">
+            <strong>{site.companyName}</strong> bergerak di bidang penjualan sparepart alat berat dan material handling. Dengan didukung tim yang berpengalaman, kami menyediakan berbagai macam sparepart berkualitas tinggi untuk kebutuhan <strong>konstruksi, pertambangan, infrastruktur,</strong> dan industri lainnya.
+          </p>
+          <p class="text-gray-600 mb-8 leading-relaxed">
+            Selain menjual produk dari merek terkemuka dalam pilihan <strong>genuine maupun non-genuine/OEM</strong>, kami juga menawarkan layanan purna jual. Komitmen kami terhadap keandalan produk dan kepuasan pelanggan menjadikan kami mitra terpercaya di industri ini.
+          </p>
+          <div class="bg-white p-6 rounded-xl shadow-sm border border-gray-200">
+            <h3 class="font-bold text-secondary mb-4 border-b border-gray-100 pb-3 flex items-center gap-2">
+              <Icon name="shield-check" class="h-5 w-5 text-primary" />
+              <span>Nilai Inti Kami</span>
+            </h3>
+            <ul class="grid grid-cols-2 gap-4">
+              {['Sustainable', 'Integrity', 'Excellence', 'Innovation'].map((val) => (
+                <li class="flex items-center gap-2.5">
+                  <Icon name="check-circle" class="h-5 w-5 text-primary" />
+                  <span class="text-sm font-semibold text-gray-800">{val}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+        <div class="relative mt-8 md:mt-0">
+          <div class="absolute -top-4 -right-4 w-32 h-32 bg-secondary rounded-br-3xl z-0" aria-hidden="true"></div>
+          <img
+            src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?ixlib=rb-4.0.3&auto=format&fit=crop&w=1470&q=80"
+            alt={`Ilustrasi Sparepart Alat Berat ${site.companyName}`}
+            width="1470"
+            height="980"
+            class="relative z-10 rounded-xl shadow-2xl w-full object-cover h-[450px]"
+            loading="lazy"
+          />
+          <div class="absolute -bottom-8 -left-4 md:-left-6 bg-primary p-6 rounded-xl shadow-xl z-20 max-w-xs">
+            <p class="text-secondary font-bold text-lg mb-1 flex items-center gap-2">
+              <Icon name="star" class="h-5 w-5" />
+              <span>Layanan Purna Jual</span>
+            </p>
+            <p class="text-secondary/90 text-sm leading-relaxed">
+              Tim teknis profesional siap mendukung kelancaran operasional Anda.
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Vision & Mission -->
+  <section id="vision" class="py-24 bg-secondary text-white clip-diagonal-reverse relative overflow-hidden">
+    <div class="absolute inset-0 overflow-hidden pointer-events-none" aria-hidden="true">
+      <div class="absolute -top-24 -right-24 w-96 h-96 bg-primary/10 rounded-full blur-3xl"></div>
+      <div class="absolute top-1/2 left-0 w-64 h-64 bg-white/5 rounded-full blur-2xl"></div>
+    </div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-2 gap-10 fade-in-section">
+        <div class="bg-white/5 p-8 rounded-xl border border-white/10 border-l-4 border-l-primary backdrop-blur-xs">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="p-3 bg-primary rounded-lg text-secondary shadow-md">
+              <Icon name="eye" class="h-6 w-6" />
+            </div>
+            <h2 class="text-2xl font-bold text-white">Visi Perusahaan</h2>
+          </div>
+          <p class="text-gray-300 leading-relaxed italic">
+            "Menjadi mitra utama di industri pengadaan sparepart alat berat, dengan memberikan produk berkualitas dan layanan profesional untuk mendukung kesuksesan klien dalam setiap proyek."
+          </p>
+        </div>
+        <div class="bg-white/5 p-8 rounded-xl border border-white/10 border-l-4 border-l-gray-400 backdrop-blur-xs">
+          <div class="flex items-center gap-4 mb-5">
+            <div class="p-3 bg-white/10 rounded-lg text-primary border border-white/10">
+              <Icon name="target" class="h-6 w-6" />
+            </div>
+            <h2 class="text-2xl font-bold text-white">Misi Perusahaan</h2>
+          </div>
+          <ul class="space-y-4 text-gray-300">
+            <li class="flex items-start gap-3">
+              <Icon name="chevron-right" class="h-5 w-5 text-primary mt-0.5" />
+              <span>Menyediakan sparepart alat berat yang sesuai dengan kebutuhan industri.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <Icon name="chevron-right" class="h-5 w-5 text-primary mt-0.5" />
+              <span>Memberikan pelayanan purna jual yang responsif dan profesional.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <Icon name="chevron-right" class="h-5 w-5 text-primary mt-0.5" />
+              <span>Meningkatkan efisiensi dan produktivitas pelanggan melalui solusi yang tepat guna.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Industry Sectors -->
+  <section class="py-24 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-16 fade-in-section">
+        <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Fokus Industri</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-secondary">Sektor Layanan Kami</h2>
+      </div>
+
+      <div class="grid md:grid-cols-3 gap-8 fade-in-section">
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 hover:border-primary hover:shadow-lg transition duration-300 group">
+          <div class="w-16 h-16 bg-white shadow-md rounded-full flex items-center justify-center text-primary mb-6 mx-auto group-hover:bg-primary group-hover:text-secondary group-hover:scale-110 transition duration-300">
+            <Icon name="oil-gas" class="h-8 w-8" />
+          </div>
+          <h3 class="text-xl font-bold text-center text-secondary mb-3">Oil &amp; Gas</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed">
+            Penyediaan komponen untuk infrastruktur dan mesin pendukung pertambangan minyak dan gas.
+          </p>
+        </div>
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 hover:border-primary hover:shadow-lg transition duration-300 group">
+          <div class="w-16 h-16 bg-white shadow-md rounded-full flex items-center justify-center text-primary mb-6 mx-auto group-hover:bg-primary group-hover:text-secondary group-hover:scale-110 transition duration-300">
+            <Icon name="mining" class="h-8 w-8" />
+          </div>
+          <h3 class="text-xl font-bold text-center text-secondary mb-3">Mining</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed">
+            Sparepart heavy duty untuk kondisi ekstrem pertambangan batu bara dan mineral.
+          </p>
+        </div>
+        <div class="bg-gray-50 p-8 rounded-xl border border-gray-200 hover:border-primary hover:shadow-lg transition duration-300 group">
+          <div class="w-16 h-16 bg-white shadow-md rounded-full flex items-center justify-center text-primary mb-6 mx-auto group-hover:bg-primary group-hover:text-secondary group-hover:scale-110 transition duration-300">
+            <Icon name="construction" class="h-8 w-8" />
+          </div>
+          <h3 class="text-xl font-bold text-center text-secondary mb-3">Konstruksi &amp; Infrastruktur</h3>
+          <p class="text-gray-600 text-center text-sm leading-relaxed">
+            Dukungan alat berat untuk pembangunan jalan, gedung, dan fasilitas umum.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Brands & Product Showcase -->
+  <section id="products" class="py-24 bg-gray-50 clip-diagonal overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-12">
+      <div class="flex flex-col md:flex-row justify-between items-start md:items-end mb-8 gap-4 fade-in-section">
+        <div>
+          <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Produk Kami</p>
+          <h2 class="text-3xl md:text-4xl font-bold text-secondary">Brand &amp; Suku Cadang</h2>
+        </div>
+        <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4">
+          <p class="text-sm text-gray-600 max-w-xs text-left md:text-right">
+            Kami melayani pengadaan (sourcing) sparepart untuk berbagai brand ternama sesuai permintaan Anda.
+          </p>
+          <a
+            href="/produk/"
+            class="btn-interactive inline-flex items-center gap-2 rounded-lg bg-secondary text-white px-5 py-2.5 text-sm font-semibold hover:bg-primary hover:text-secondary shadow-sm shrink-0"
+          >
+            <span>Buka Katalog</span>
+            <Icon name="arrow-right" class="h-4 w-4" />
+          </a>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 fade-in-section">
+        {brands.map((brand) => (
+          <li class="h-24 bg-white border border-gray-200 rounded-xl flex items-center justify-center p-6 hover:border-primary hover:shadow-lg transition duration-300">
+            <img
+              src={brand.logo}
+              alt={`Logo ${brand.name}`}
+              width="200"
+              height="80"
+              loading="lazy"
+              class="h-full w-full object-contain"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+
+    <!-- Showcase Carousel with WCAG 2.2.2 Pause/Play Control -->
+    <div class="relative w-full border-t border-b border-gray-200 bg-white py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-4 flex justify-between items-center">
+        <p class="text-sm font-semibold text-gray-600 flex items-center gap-2">
+          <Icon name="package" class="h-4 w-4 text-primary" />
+          <span>Galeri Suku Cadang</span>
+        </p>
+        <button
+          id="marquee-toggle"
+          type="button"
+          class="inline-flex items-center gap-2 rounded-lg border border-gray-300 bg-gray-50 px-3.5 py-1.5 text-xs font-semibold text-secondary hover:border-primary hover:bg-white transition"
+        >
+          <span class="icon-pause inline-flex items-center"><Icon name="pause" class="h-3.5 w-3.5" /></span>
+          <span class="icon-play hidden items-center"><Icon name="play" class="h-3.5 w-3.5" /></span>
+          <span class="toggle-label">Jeda Galeri</span>
+        </button>
+      </div>
+
+      <div class="flex overflow-hidden w-full">
+        <div id="marquee-track" class="marquee-track" data-playing="true">
+          <div class="flex gap-8 px-4">
+            {showcase.map((item) => (
+              <div class="w-80 h-96 relative rounded-xl overflow-hidden group shadow-lg shrink-0 bg-gray-100 border border-gray-200">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  width="320"
+                  height="384"
+                  loading="lazy"
+                  class="w-full h-full object-contain transition duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6">
+                  <h3 class="text-white text-xl font-bold">{item.title}</h3>
+                  <p class="text-gray-200 text-sm mt-1">{item.subtitle}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          <div class="flex gap-8 px-4" aria-hidden="true">
+            {showcase.map((item) => (
+              <div class="w-80 h-96 relative rounded-xl overflow-hidden group shadow-lg shrink-0 bg-gray-100 border border-gray-200">
+                <img
+                  src={item.image}
+                  alt=""
+                  width="320"
+                  height="384"
+                  loading="lazy"
+                  class="w-full h-full object-contain"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/90 via-black/30 to-transparent flex flex-col justify-end p-6">
+                  <p class="text-white text-xl font-bold">{item.title}</p>
+                  <p class="text-gray-200 text-sm mt-1">{item.subtitle}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Clients Section -->
+  <section id="clients" class="py-20 bg-gray-50">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center mb-12 fade-in-section">
+        <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Kepercayaan Klien</p>
+        <h2 class="text-3xl md:text-4xl font-bold text-secondary mb-4">Dipercaya Oleh Perusahaan Terkemuka</h2>
+        <p class="text-gray-600 max-w-2xl mx-auto">
+          Kami bangga menjadi bagian dari kesuksesan operasional berbagai perusahaan di sektor pertambangan dan konstruksi Indonesia.
+        </p>
+      </div>
+
+      <ul class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 fade-in-section">
+        {clients.map((client) => (
+          <li class="bg-white rounded-xl shadow-sm border border-gray-200 flex items-center justify-center p-4 hover:shadow-lg hover:border-primary transition duration-300 h-24">
+            <img
+              src={client.logo}
+              alt={client.name}
+              width="160"
+              height="64"
+              loading="lazy"
+              class="max-w-full max-h-full object-contain"
+            />
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="bg-secondary text-white py-24 relative">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+      <div class="grid md:grid-cols-2 gap-16">
+        <div class="fade-in-section">
+          <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Kontak Kami</p>
+          <h2 class="text-4xl font-bold mb-6">Hubungi Kami</h2>
+          <p class="text-gray-300 mb-8 leading-relaxed">
+            Kirimkan part code atau kebutuhan sparepart alat berat Anda — tim kami siap membantu mencarikan dan mengecek ketersediaannya via WhatsApp.
+          </p>
+
+          <div class="space-y-6">
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-xl border border-white/10 flex items-center justify-center text-primary shrink-0">
+                <Icon name="building" class="h-6 w-6" />
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-primary">Head Office</h3>
+                <p class="text-gray-300 mt-1 leading-relaxed text-sm sm:text-base">{site.address}</p>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-xl border border-white/10 flex items-center justify-center text-primary shrink-0">
+                <Icon name="whatsapp" class="h-6 w-6" />
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-primary">WhatsApp Resmi</h3>
+                <a
+                  href={`https://wa.me/${site.whatsapp}`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-xl font-bold hover:text-primary transition mt-1 inline-block"
+                >
+                  {site.whatsappDisplay}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-xl border border-white/10 flex items-center justify-center text-primary shrink-0">
+                <Icon name="mail" class="h-6 w-6" />
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-primary">Email</h3>
+                <a
+                  href={`mailto:${site.email}`}
+                  class="text-base sm:text-lg font-semibold hover:text-primary transition mt-1 inline-block break-all"
+                >
+                  {site.email}
+                </a>
+              </div>
+            </div>
+
+            <div class="flex items-start gap-4">
+              <div class="w-12 h-12 bg-white/10 rounded-xl border border-white/10 flex items-center justify-center text-primary shrink-0">
+                <Icon name="instagram" class="h-6 w-6" />
+              </div>
+              <div>
+                <h3 class="font-bold text-lg text-primary">Instagram</h3>
+                <a
+                  href={site.instagram}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="text-base sm:text-lg font-semibold hover:text-primary transition mt-1 inline-block"
+                >
+                  @cvharmonisindojayapart
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="relative bg-white/5 rounded-xl border border-white/10 overflow-hidden min-h-[340px] shadow-2xl">
+          <iframe
+            title={`Peta Lokasi Head Office ${site.companyName}`}
+            src={site.mapEmbedUrl}
+            width="100%"
+            height="100%"
+            class="rounded-xl min-h-[340px] border-0"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <script>
+    // Respect reduced motion for scroll reveal
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+      const sections = document.querySelectorAll('.fade-in-section');
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.remove('is-pending');
+              entry.target.classList.add('is-visible');
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.1 }
+      );
+
+      sections.forEach((section) => {
+        const rect = section.getBoundingClientRect();
+        if (rect.top > window.innerHeight) {
+          section.classList.add('is-pending');
+          observer.observe(section);
+        }
+      });
+    }
+
+    // Marquee pause/play toggle (WCAG 2.2.2)
+    const toggleBtn = document.getElementById('marquee-toggle');
+    const track = document.getElementById('marquee-track');
+    if (toggleBtn && track) {
+      const pauseIcon = toggleBtn.querySelector('.icon-pause');
+      const playIcon = toggleBtn.querySelector('.icon-play');
+      const label = toggleBtn.querySelector('.toggle-label');
+
+      toggleBtn.addEventListener('click', () => {
+        const isPlaying = track.getAttribute('data-playing') === 'true';
+        const nextPlaying = !isPlaying;
+        track.setAttribute('data-playing', String(nextPlaying));
+        if (label) label.textContent = nextPlaying ? 'Jeda Galeri' : 'Putar Galeri';
+        pauseIcon?.classList.toggle('hidden', !nextPlaying);
+        pauseIcon?.classList.toggle('inline-flex', nextPlaying);
+        playIcon?.classList.toggle('hidden', nextPlaying);
+        playIcon?.classList.toggle('inline-flex', !nextPlaying);
+      });
+    }
+  </script>
+</BaseLayout>

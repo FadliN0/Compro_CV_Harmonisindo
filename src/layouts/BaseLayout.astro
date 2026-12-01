@@ -1,0 +1,113 @@
+---
+import '../styles/global.css';
+import site from '../data/site.json';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+
+interface Props {
+  title: string;
+  description: string;
+  canonicalPath?: string;
+  ogImage?: string;
+  noindex?: boolean;
+  schema?: Record<string, unknown> | Record<string, unknown>[];
+}
+
+const {
+  title,
+  description,
+  canonicalPath = Astro.url.pathname,
+  ogImage = '/assets/og-image.jpg',
+  noindex = false,
+  schema,
+} = Astro.props;
+
+const canonicalUrl = new URL(canonicalPath, site.website).toString();
+const ogImageUrl = new URL(ogImage, site.website).toString();
+
+const defaultOrganizationSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Organization',
+  name: site.companyName,
+  url: site.website,
+  logo: new URL('/assets/logo/logo2.png', site.website).toString(),
+  description: site.description,
+  email: site.email,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: site.addressStructured.streetAddress,
+    addressLocality: site.addressStructured.addressLocality,
+    addressRegion: site.addressStructured.addressRegion,
+    addressCountry: site.addressStructured.addressCountry,
+  },
+  contactPoint: {
+    '@type': 'ContactPoint',
+    telephone: site.whatsappDisplay,
+    contactType: 'Sales',
+    availableLanguage: ['Indonesian', 'English'],
+  },
+  sameAs: [
+    site.instagram,
+    `https://wa.me/${site.whatsapp}`,
+  ],
+};
+
+const jsonLd = schema ?? defaultOrganizationSchema;
+---
+
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta name="author" content={site.companyName} />
+    <meta name="robots" content={noindex ? 'noindex, nofollow' : 'index, follow'} />
+    <link rel="canonical" href={canonicalUrl} />
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content={canonicalUrl} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={ogImageUrl} />
+    <meta property="og:locale" content="id_ID" />
+
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:url" content={canonicalUrl} />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImageUrl} />
+
+    <!-- Favicon & Manifest -->
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/favicon-16x16.png" />
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    <!-- Google Fonts: Manrope -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Structured Data -->
+    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  </head>
+  <body class="font-sans text-gray-700 bg-gray-50 antialiased overflow-x-hidden">
+    <a href="#main-content" class="skip-link visually-hidden">Lewati ke konten utama</a>
+
+    <Header currentPath={canonicalPath} />
+
+    <main id="main-content" tabindex="-1">
+      <slot />
+    </main>
+
+    <Footer />
+  </body>
+</html>
