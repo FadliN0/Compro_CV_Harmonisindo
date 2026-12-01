@@ -1,0 +1,67 @@
+[
+  {
+    "slug": "komatsu",
+    "brandKey": "Komatsu",
+    "h1": "Sparepart Komatsu Jakarta",
+    "title": "Sparepart Komatsu Jakarta — Sourcing Filter & GET Komatsu | CV Harmonisindo Jaya Part",
+    "description": "Layanan sourcing sparepart Komatsu di Jakarta untuk konstruksi dan pertambangan: contoh filter seri 600, cutting edge, ripper point, teeth segment, serta bolt & nut. Tanyakan ketersediaan via WhatsApp.",
+    "intro": "CV Harmonisindo Jaya Part melayani pengadaan (sourcing) sparepart Komatsu untuk kebutuhan konstruksi, pertambangan, dan infrastruktur dari Jakarta Barat. Part di bawah ini adalah contoh komponen Komatsu yang pernah kami supply; untuk part number Komatsu lainnya maupun alternatif brand lain, tim kami siap membantu mencarikan sesuai permintaan.",
+    "relatedLinks": [
+      { "label": "Filter Komatsu", "href": "/produk/filter-komatsu/" },
+      { "label": "Ground Engaging Tools", "href": "/produk/ground-engaging-tools/" },
+      { "label": "Sparepart Mitsubishi Forklift", "href": "/brand/mitsubishi/" },
+      { "label": "Semua Kategori Produk", "href": "/produk/" }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah bisa meminta dicarikan part Komatsu di luar daftar contoh di halaman ini?",
+        "answer": "Bisa. Halaman ini menampilkan kemampuan sourcing kami beserta contoh part yang pernah di-supply. Kirimkan part code Komatsu lain yang Anda butuhkan melalui WhatsApp agar tim kami bantu mencarikan."
+      },
+      {
+        "question": "Apakah CV Harmonisindo Jaya Part menyimpan stok gudang tetap untuk part Komatsu?",
+        "answer": "Tidak. Kami beroperasi sebagai distributor sourcing tanpa gudang stok tetap, sehingga ketersediaan dan lead time selalu kami konfirmasi terbaru saat permintaan masuk via WhatsApp."
+      },
+      {
+        "question": "Apakah melayani opsi Komatsu genuine dan non-genuine/OEM?",
+        "answer": "Ya, kami melayani pengadaan opsi genuine maupun non-genuine/OEM (termasuk brand pengganti/cross-reference sesuai permintaan)."
+      },
+      {
+        "question": "Bagaimana cara meminta penawaran dan mengecek area pengiriman?",
+        "answer": "Kirimkan daftar part code, jumlah kebutuhan, serta lokasi tujuan Anda melalui WhatsApp untuk konfirmasi ketersediaan, penawaran, dan pengiriman."
+      }
+    ]
+  },
+  {
+    "slug": "mitsubishi",
+    "brandKey": "Mitsubishi",
+    "h1": "Sparepart Mitsubishi Forklift",
+    "title": "Sparepart Mitsubishi Forklift — Sourcing Material Handling Jakarta | CV Harmonisindo Jaya Part",
+    "description": "Layanan sourcing sparepart Mitsubishi forklift & material handling di Jakarta: contoh oil pump assy, spring assy, shock absorber, bushing, dan cylinder clutch mast. Tanyakan ketersediaan via WhatsApp.",
+    "intro": "CV Harmonisindo Jaya Part melayani pengadaan (sourcing) sparepart Mitsubishi untuk kebutuhan forklift dan material handling. Daftar di bawah menampilkan contoh part Mitsubishi yang pernah kami supply; bila Anda membutuhkan part number Mitsubishi lain maupun alternatif brand lain, silakan kirimkan daftar kebutuhan Anda melalui WhatsApp.",
+    "relatedLinks": [
+      { "label": "Sparepart Forklift Mitsubishi (Suspensi)", "href": "/produk/spring-shock-bushing-forklift/" },
+      { "label": "Oil Pump Assy Forklift", "href": "/produk/oil-pump-assy/" },
+      { "label": "Cylinder Clutch Mast Forklift", "href": "/produk/cylinder-clutch-mast-forklift/" },
+      { "label": "Sparepart Komatsu Jakarta", "href": "/brand/komatsu/" },
+      { "label": "Semua Kategori Produk", "href": "/produk/" }
+    ],
+    "faqs": [
+      {
+        "question": "Apakah bisa meminta dicarikan part Mitsubishi forklift selain 5 contoh di halaman ini?",
+        "answer": "Bisa. Kelima part di halaman ini adalah contoh yang pernah kami supply. Sebagai distributor sourcing, kami membantu mencarikan part number Mitsubishi lain maupun alternatif brand sesuai permintaan Anda via WhatsApp."
+      },
+      {
+        "question": "Apakah part Mitsubishi di halaman ini ready stock di gudang?",
+        "answer": "Kami beroperasi dengan model distributor sourcing tanpa menyimpan stok gudang tetap. Silakan tanyakan ketersediaan terbaru dan estimasi pengadaan melalui WhatsApp."
+      },
+      {
+        "question": "Apakah melayani pilihan genuine dan non-genuine/OEM?",
+        "answer": "Ya, kami melayani pengadaan opsi genuine maupun non-genuine/OEM sesuai kebutuhan perawatan unit forklift Anda."
+      },
+      {
+        "question": "Bagaimana cara meminta penawaran dan informasi pengiriman?",
+        "answer": "Kirimkan part code yang Anda butuhkan, jumlah, dan alamat tujuan melalui WhatsApp agar tim kami mengonfirmasi ketersediaan dan pengiriman."
+      }
+    ]
+  }
+]

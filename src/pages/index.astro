@@ -4,8 +4,14 @@ import WhatsAppCTA from '../components/WhatsAppCTA.astro';
 import Icon from '../components/Icon.astro';
 import site from '../data/site.json';
 import brands from '../data/brands.json';
-import clients from '../data/clients.json';
+import brandPages from '../data/brandPages.json';
+import customersData from '../data/customers.json';
 import showcase from '../data/showcase.json';
+
+const activeBrandSlugs = new Set(brandPages.map((b) => b.slug));
+const featuredClients = customersData.tiers
+  .flatMap((t) => t.customers)
+  .filter((c): c is { name: string; logo: string; label: string | null } => Boolean(c.logo));
 ---
 
 <BaseLayout
@@ -237,15 +243,34 @@ import showcase from '../data/showcase.json';
 
       <ul class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16 fade-in-section">
         {brands.map((brand) => (
-          <li class="h-24 bg-white border border-gray-200 rounded-xl flex items-center justify-center p-6 hover:border-primary hover:shadow-lg transition duration-300">
-            <img
-              src={brand.logo}
-              alt={`Logo ${brand.name}`}
-              width="200"
-              height="80"
-              loading="lazy"
-              class="h-full w-full object-contain"
-            />
+          <li class="h-24 bg-white border border-gray-200 rounded-xl overflow-hidden hover:border-primary hover:shadow-lg transition duration-300">
+            {activeBrandSlugs.has(brand.slug) ? (
+              <a
+                href={`/brand/${brand.slug}/`}
+                aria-label={`Lihat halaman sourcing ${brand.name}`}
+                class="h-full w-full flex items-center justify-center p-6"
+              >
+                <img
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  width="200"
+                  height="80"
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+                />
+              </a>
+            ) : (
+              <div class="h-full w-full flex items-center justify-center p-6">
+                <img
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  width="200"
+                  height="80"
+                  loading="lazy"
+                  class="h-full w-full object-contain"
+                />
+              </div>
+            )}
           </li>
         ))}
       </ul>
@@ -325,7 +350,7 @@ import showcase from '../data/showcase.json';
       </div>
 
       <ul class="grid grid-cols-2 md:grid-cols-4 lg:grid-cols-7 gap-6 fade-in-section">
-        {clients.map((client) => (
+        {featuredClients.map((client) => (
           <li class="bg-white rounded-xl shadow-sm border border-gray-200 flex items-center justify-center p-4 hover:shadow-lg hover:border-primary transition duration-300 h-24">
             <img
               src={client.logo}
@@ -338,6 +363,16 @@ import showcase from '../data/showcase.json';
           </li>
         ))}
       </ul>
+
+      <div class="text-center mt-10 fade-in-section">
+        <a
+          href="/klien/"
+          class="btn-interactive inline-flex items-center gap-2 rounded-lg bg-secondary text-white px-6 py-3 text-sm font-semibold hover:bg-primary hover:text-secondary shadow-sm"
+        >
+          <span>Lihat Semua 16 Klien Kami</span>
+          <Icon name="arrow-right" class="h-4 w-4" />
+        </a>
+      </div>
     </div>
   </section>
 

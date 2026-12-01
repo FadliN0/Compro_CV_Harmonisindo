@@ -1,0 +1,161 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import ProductCard from '../../components/ProductCard.astro';
+import SourcingNotice from '../../components/SourcingNotice.astro';
+import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
+import Faq from '../../components/Faq.astro';
+import Icon from '../../components/Icon.astro';
+import site from '../../data/site.json';
+import brands from '../../data/brands.json';
+import products from '../../data/products.json';
+import brandPages from '../../data/brandPages.json';
+
+export function getStaticPaths() {
+  return brandPages.map((page) => ({
+    params: { slug: page.slug },
+    props: { page },
+  }));
+}
+
+const { page } = Astro.props;
+const brandMeta = brands.find((b) => b.slug === page.slug);
+const brandProducts = products.filter((p) => p.brand === page.brandKey);
+const canonicalPath = `/brand/${page.slug}/`;
+const partCodeList = brandProducts.map((p) => p.partCode).join(', ');
+const sourcingWaMessage = `Halo ${site.companyName}, saya ingin meminta dicarikan dan menanyakan ketersediaan sparepart ${page.brandKey} (contoh part: ${partCodeList}).`;
+
+// Note: No `availability` property in Offer schema — company is a sourcing distributor without fixed stock.
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: page.h1,
+  url: new URL(canonicalPath, site.website).toString(),
+  numberOfItems: brandProducts.length,
+  itemListElement: brandProducts.map((product, idx) => ({
+    '@type': 'ListItem',
+    position: idx + 1,
+    item: {
+      '@type': 'Product',
+      name: product.displayName,
+      sku: product.partCode,
+      mpn: product.partCode,
+      brand: { '@type': 'Brand', name: page.brandKey },
+      offers: {
+        '@type': 'Offer',
+        seller: {
+          '@type': 'Organization',
+          name: site.companyName,
+        },
+      },
+    },
+  })),
+};
+---
+
+<BaseLayout
+  title={page.title}
+  description={page.description}
+  canonicalPath={canonicalPath}
+  schema={itemListSchema}
+>
+  <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Breadcrumb
+      items={[
+        { label: 'Beranda', href: '/' },
+        { label: 'Produk', href: '/produk/' },
+        { label: `Brand ${page.brandKey}` },
+      ]}
+    />
+
+    <header class="mb-8 flex flex-col md:flex-row md:items-center justify-between gap-6">
+      <div class="max-w-3xl">
+        <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">
+          Kemampuan Sourcing Brand
+        </p>
+        <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
+          {page.h1}
+        </h1>
+        <p class="text-gray-600 leading-relaxed">
+          {page.intro}
+        </p>
+      </div>
+      {brandMeta && (
+        <div class="h-24 w-48 bg-white border border-gray-200 rounded-xl p-4 flex items-center justify-center shadow-xs shrink-0">
+          <img
+            src={brandMeta.logo}
+            alt={`Logo ${brandMeta.name}`}
+            width="160"
+            height="64"
+            class="max-h-full max-w-full object-contain"
+          />
+        </div>
+      )}
+    </header>
+
+    <SourcingNotice context="brand" brandName={page.brandKey} />
+
+    <!-- Contoh Part yang Pernah Di-Supply -->
+    <section aria-labelledby="brand-parts-heading" class="mb-14">
+      <h2 id="brand-parts-heading" class="text-2xl font-bold text-secondary mb-6">
+        Contoh Part {page.brandKey} yang Pernah Di-Supply ({brandProducts.length})
+      </h2>
+      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        {brandProducts.map((product) => (
+          <ProductCard product={product} />
+        ))}
+      </div>
+    </section>
+
+    <!-- Blok Ajakan Request Sourcing Brand -->
+    <section
+      aria-labelledby="sourcing-request-heading"
+      class="bg-secondary text-white rounded-xl p-8 md:p-10 mb-14 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 border border-white/10 shadow-xl"
+    >
+      <div class="max-w-2xl">
+        <div class="flex flex-wrap items-center gap-3 mb-3">
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-primary/15 text-primary border border-primary/30">
+            <Icon name="shield-check" class="h-3.5 w-3.5" />
+            <span>Opsi Genuine &amp; Non-Genuine/OEM</span>
+          </span>
+          <span class="inline-flex items-center gap-1.5 text-xs font-semibold px-3 py-1 rounded-full bg-white/10 text-gray-200">
+            <Icon name="building" class="h-3.5 w-3.5 text-primary" />
+            <span>Sourcing Multi-Brand · Jakarta Barat</span>
+          </span>
+        </div>
+        <h2 id="sourcing-request-heading" class="text-2xl font-bold text-primary mb-2">
+          Cari Part {page.brandKey} Lainnya?
+        </h2>
+        <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+          Tidak menemukan part code yang Anda butuhkan pada daftar contoh di atas? Kirimkan part number {page.brandKey} atau spesifikasi unit Anda via WhatsApp — tim kami siap membantu mencarikan part tersebut beserta alternatif brand lain bila diperlukan.
+        </p>
+      </div>
+      <WhatsAppCTA
+        label="Tanyakan Ketersediaan via WhatsApp"
+        message={sourcingWaMessage}
+        variant="primary"
+        class="shrink-0"
+      />
+    </section>
+
+    <!-- Internal Links -->
+    <section aria-labelledby="brand-related-heading" class="bg-white rounded-xl border border-gray-200 p-8 mb-6 shadow-sm">
+      <h2 id="brand-related-heading" class="text-xl font-bold text-secondary mb-4">
+        Halaman Katalog &amp; Brand Terkait
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        {page.relatedLinks.map((link) => (
+          <a
+            href={link.href}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
+          >
+            <span>{link.label}</span>
+            <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+          </a>
+        ))}
+      </div>
+    </section>
+
+    <Faq items={page.faqs} />
+  </div>
+</BaseLayout>

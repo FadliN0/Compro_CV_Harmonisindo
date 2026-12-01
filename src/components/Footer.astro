@@ -24,8 +24,16 @@ const year = new Date().getFullYear();
         ))}
       </div>
     </div>
-    <div class="pt-6 flex flex-col sm:flex-row justify-between items-center gap-4 text-sm text-gray-400">
+    <div class="pt-6 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-gray-400">
       <p>&copy; {year} {site.companyName}. All rights reserved.</p>
+      <nav aria-label="Footer" class="flex flex-wrap items-center justify-center gap-4">
+        <a href="/tentang-kami/" class="hover:text-primary transition">Tentang Kami</a>
+        <a href="/produk/" class="hover:text-primary transition">Produk</a>
+        <a href="/klien/" class="hover:text-primary transition">Klien</a>
+        <a href="/brand/komatsu/" class="hover:text-primary transition">Komatsu</a>
+        <a href="/brand/mitsubishi/" class="hover:text-primary transition">Mitsubishi</a>
+        <a href="/kontak/" class="hover:text-primary transition">Kontak</a>
+      </nav>
       <div class="flex flex-wrap items-center gap-5">
         <a href={`mailto:${site.email}`} class="inline-flex items-center gap-1.5 hover:text-primary transition">
           <Icon name="mail" class="h-4 w-4 text-primary" />

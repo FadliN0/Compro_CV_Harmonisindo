@@ -1,0 +1,192 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+
+const title = `Kontak ${site.companyName} — Head Office Jakarta Barat & WhatsApp Resmi`;
+const description = `Hubungi ${site.companyName} di SOHO CAPITAL Jakarta Barat melalui WhatsApp resmi ${site.whatsappDisplay} atau email ${site.email} untuk permintaan sourcing sparepart alat berat.`;
+const canonicalPath = '/kontak/';
+
+const contactSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ContactPage',
+  name: `Kontak ${site.companyName}`,
+  url: new URL(canonicalPath, site.website).toString(),
+  mainEntity: {
+    '@type': 'LocalBusiness',
+    name: site.companyName,
+    url: site.website,
+    logo: new URL('/assets/logo/logo2.png', site.website).toString(),
+    image: new URL('/assets/og-image.jpg', site.website).toString(),
+    telephone: site.whatsappDisplay,
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.addressStructured.streetAddress,
+      addressLocality: site.addressStructured.addressLocality,
+      addressRegion: site.addressStructured.addressRegion,
+      addressCountry: site.addressStructured.addressCountry,
+    },
+    sameAs: [site.instagram, `https://wa.me/${site.whatsapp}`],
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  schema={contactSchema}
+>
+  <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Breadcrumb
+      items={[
+        { label: 'Beranda', href: '/' },
+        { label: 'Kontak' },
+      ]}
+    />
+
+    <header class="mb-12 max-w-3xl">
+      <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Kontak Resmi</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
+        Kontak {site.companyName}
+      </h1>
+      <p class="text-gray-600 leading-relaxed">
+        Kirimkan daftar part code, preferensi brand (genuine atau non-genuine/OEM), dan jumlah kebutuhan Anda melalui WhatsApp resmi kami untuk pengecekan ketersediaan serta penawaran harga.
+      </p>
+    </header>
+
+    <div class="grid lg:grid-cols-2 gap-10 mb-14">
+      <!-- Contact Cards -->
+      <section aria-labelledby="official-contacts-heading" class="space-y-5">
+        <h2 id="official-contacts-heading" class="text-2xl font-bold text-secondary mb-4">
+          Informasi Kontak &amp; Kantor Pusat
+        </h2>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-primary/15 text-secondary flex items-center justify-center shrink-0">
+            <Icon name="building" class="h-6 w-6" />
+          </div>
+          <div>
+            <h3 class="font-bold text-secondary text-lg">Head Office</h3>
+            <p class="text-gray-600 text-sm leading-relaxed mt-1">{site.address}</p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-primary/15 text-secondary flex items-center justify-center shrink-0">
+            <Icon name="whatsapp" class="h-6 w-6" />
+          </div>
+          <div class="flex-1">
+            <h3 class="font-bold text-secondary text-lg">WhatsApp Resmi</h3>
+            <a
+              href={`https://wa.me/${site.whatsapp}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-lg font-bold text-secondary hover:text-primary transition mt-1 inline-block"
+            >
+              {site.whatsappDisplay}
+            </a>
+            <p class="text-xs text-gray-500 mt-1">
+              Saluran utama untuk permintaan part code, pengecekan ketersediaan, dan penawaran.
+            </p>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-primary/15 text-secondary flex items-center justify-center shrink-0">
+            <Icon name="mail" class="h-6 w-6" />
+          </div>
+          <div>
+            <h3 class="font-bold text-secondary text-lg">Email Resmi</h3>
+            <a
+              href={`mailto:${site.email}`}
+              class="text-base font-semibold text-secondary hover:text-primary transition mt-1 inline-block break-all"
+            >
+              {site.email}
+            </a>
+          </div>
+        </div>
+
+        <div class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm flex items-start gap-4">
+          <div class="w-12 h-12 rounded-xl bg-primary/15 text-secondary flex items-center justify-center shrink-0">
+            <Icon name="instagram" class="h-6 w-6" />
+          </div>
+          <div>
+            <h3 class="font-bold text-secondary text-lg">Instagram</h3>
+            <a
+              href={site.instagram}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="text-base font-semibold text-secondary hover:text-primary transition mt-1 inline-block"
+            >
+              @cvharmonisindojayapart
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- Map & Sourcing Checklist -->
+      <div class="flex flex-col gap-6">
+        <div class="bg-white rounded-xl border border-gray-200 overflow-hidden shadow-sm min-h-[320px] flex-1">
+          <iframe
+            title={`Peta Lokasi Head Office ${site.companyName}`}
+            src={site.mapEmbedUrl}
+            width="100%"
+            height="100%"
+            class="min-h-[320px] border-0"
+            allowfullscreen
+            loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"
+          ></iframe>
+        </div>
+
+        <section aria-labelledby="inquiry-guide-heading" class="bg-secondary text-white rounded-xl p-8 shadow-xl">
+          <h2 id="inquiry-guide-heading" class="text-xl font-bold text-primary mb-3">
+            Informasi yang Membantu Pengecekan Lebih Cepat
+          </h2>
+          <ul class="space-y-2.5 text-sm text-gray-300 mb-6">
+            <li class="flex items-start gap-2.5">
+              <Icon name="check-circle" class="h-4 w-4 text-primary mt-0.5" />
+              <span>Part code atau foto label suku cadang yang dibutuhkan.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check-circle" class="h-4 w-4 text-primary mt-0.5" />
+              <span>Jumlah kebutuhan (pcs/set) dan preferensi genuine atau non-genuine/OEM.</span>
+            </li>
+            <li class="flex items-start gap-2.5">
+              <Icon name="check-circle" class="h-4 w-4 text-primary mt-0.5" />
+              <span>Lokasi tujuan untuk estimasi pengadaan dan pengiriman.</span>
+            </li>
+          </ul>
+          <WhatsAppCTA label="Tanyakan Ketersediaan via WhatsApp" variant="primary" class="w-full" />
+        </section>
+      </div>
+    </div>
+
+    <!-- Internal Navigation -->
+    <section aria-labelledby="contact-links-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+      <h2 id="contact-links-heading" class="text-xl font-bold text-secondary mb-4">Tautan Terkait</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="/produk/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Katalog Produk</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/tentang-kami/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Tentang Kami</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/brand/komatsu/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Sparepart Komatsu Jakarta</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/brand/mitsubishi/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Sparepart Mitsubishi Forklift</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

@@ -1,0 +1,219 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import brands from '../data/brands.json';
+import brandPages from '../data/brandPages.json';
+
+const title = `Tentang Kami — Profil ${site.companyName} | Distributor Sparepart Alat Berat Jakarta`;
+const description = `Profil ${site.companyName}, distributor sourcing sparepart alat berat dan material handling di Jakarta Barat untuk sektor konstruksi, pertambangan, dan oil & gas.`;
+const canonicalPath = '/tentang-kami/';
+const activeBrandSlugs = new Set(brandPages.map((b) => b.slug));
+
+const aboutSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'AboutPage',
+  name: `Tentang ${site.companyName}`,
+  url: new URL(canonicalPath, site.website).toString(),
+  mainEntity: {
+    '@type': 'Organization',
+    name: site.companyName,
+    url: site.website,
+    logo: new URL('/assets/logo/logo2.png', site.website).toString(),
+    email: site.email,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: site.addressStructured.streetAddress,
+      addressLocality: site.addressStructured.addressLocality,
+      addressRegion: site.addressStructured.addressRegion,
+      addressCountry: site.addressStructured.addressCountry,
+    },
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  schema={aboutSchema}
+>
+  <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Breadcrumb
+      items={[
+        { label: 'Beranda', href: '/' },
+        { label: 'Tentang Kami' },
+      ]}
+    />
+
+    <header class="mb-12 max-w-4xl">
+      <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Profil Perusahaan</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
+        Tentang {site.companyName}
+      </h1>
+      <p class="text-lg text-gray-600 leading-relaxed">
+        "{site.tagline}."
+      </p>
+    </header>
+
+    <!-- Gambaran Umum & Model Bisnis Sourcing -->
+    <section aria-labelledby="overview-heading" class="grid lg:grid-cols-3 gap-8 mb-14">
+      <div class="lg:col-span-2 bg-white rounded-xl border border-gray-200 p-8 shadow-sm space-y-5">
+        <h2 id="overview-heading" class="text-2xl font-bold text-secondary">
+          Mitra Pengadaan (Sourcing) Sparepart Alat Berat &amp; Material Handling
+        </h2>
+        <p class="text-gray-600 leading-relaxed">
+          <strong>{site.companyName}</strong> adalah distributor pengadaan (<em>sourcing</em>) suku cadang alat berat dan material handling yang berkantor pusat di Jakarta Barat. Kami membantu perusahaan di sektor <strong>pertambangan, konstruksi, infrastruktur, serta oil &amp; gas</strong> menemukan komponen yang sesuai dengan kebutuhan operasional unit.
+        </p>
+        <p class="text-gray-600 leading-relaxed">
+          Sebagai vendor sourcing tanpa gudang stok tetap, kami fokus mencarikan part dari berbagai brand sesuai permintaan customer — baik pilihan <strong>genuine</strong> maupun <strong>non-genuine/OEM</strong>. Pendekatan ini memudahkan tim procurement maupun maintenance memperoleh part code spesifik tanpa terbatas pada satu merek tertentu.
+        </p>
+
+        <div class="pt-4 border-t border-gray-100">
+          <h3 class="font-bold text-secondary mb-3 flex items-center gap-2">
+            <Icon name="shield-check" class="h-5 w-5 text-primary" />
+            <span>Status Legalitas Perusahaan</span>
+          </h3>
+          <div class="flex flex-wrap gap-2.5">
+            {site.legalStatus.map((status) => (
+              <span class="inline-flex items-center gap-1.5 text-sm font-semibold px-3.5 py-1.5 rounded-lg bg-gray-50 border border-gray-200 text-secondary">
+                <Icon name="check-circle" class="h-4 w-4 text-primary" />
+                <span>{status}</span>
+              </span>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      <aside class="bg-secondary text-white rounded-xl p-8 flex flex-col justify-between gap-6 shadow-xl">
+        <div>
+          <p class="text-primary font-bold uppercase tracking-wider text-xs mb-2">Nilai Inti</p>
+          <h2 class="text-2xl font-bold mb-5">Prinsip Kerja Kami</h2>
+          <ul class="space-y-4 text-gray-200 text-sm">
+            {[
+              { name: 'Sustainable', desc: 'Kemitraan jangka panjang yang mendukung keberlangsungan operasional proyek.' },
+              { name: 'Integrity', desc: 'Transparansi informasi part code, pilihan brand, dan status pengadaan.' },
+              { name: 'Excellence', desc: 'Ketelitian pengecekan kecocokan komponen sebelum penawaran dikirim.' },
+              { name: 'Innovation', desc: 'Adaptif dalam mencari solusi alternatif part sesuai kebutuhan lapangan.' },
+            ].map((item) => (
+              <li class="flex items-start gap-3">
+                <Icon name="check-circle" class="h-5 w-5 text-primary mt-0.5" />
+                <div>
+                  <strong class="block text-white">{item.name}</strong>
+                  <span class="text-gray-300 text-xs leading-relaxed">{item.desc}</span>
+                </div>
+              </li>
+            ))}
+          </ul>
+        </div>
+        <WhatsAppCTA label="Tanyakan Ketersediaan via WhatsApp" variant="primary" class="w-full text-sm" />
+      </aside>
+    </section>
+
+    <!-- Visi & Misi -->
+    <section aria-labelledby="vision-heading" class="grid md:grid-cols-2 gap-8 mb-14">
+      <div class="bg-white rounded-xl border border-gray-200 border-l-4 border-l-primary p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="p-2.5 bg-primary/15 rounded-lg text-secondary">
+            <Icon name="eye" class="h-6 w-6" />
+          </div>
+          <h2 id="vision-heading" class="text-2xl font-bold text-secondary">Visi Perusahaan</h2>
+        </div>
+        <p class="text-gray-600 leading-relaxed italic">
+          "Menjadi mitra utama di industri pengadaan sparepart alat berat, dengan memberikan produk berkualitas dan layanan profesional untuk mendukung kesuksesan klien dalam setiap proyek."
+        </p>
+      </div>
+
+      <div class="bg-white rounded-xl border border-gray-200 border-l-4 border-l-secondary p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-4">
+          <div class="p-2.5 bg-secondary/10 rounded-lg text-secondary">
+            <Icon name="target" class="h-6 w-6" />
+          </div>
+          <h2 class="text-2xl font-bold text-secondary">Misi Perusahaan</h2>
+        </div>
+        <ul class="space-y-3 text-gray-600 text-sm leading-relaxed">
+          <li class="flex items-start gap-2.5">
+            <Icon name="chevron-right" class="h-5 w-5 text-primary mt-0.5" />
+            <span>Membantu pengadaan sparepart alat berat dan material handling sesuai kebutuhan industri.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Icon name="chevron-right" class="h-5 w-5 text-primary mt-0.5" />
+            <span>Memberikan layanan purna jual dan komunikasi yang responsif serta profesional.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <Icon name="chevron-right" class="h-5 w-5 text-primary mt-0.5" />
+            <span>Mendukung efisiensi dan produktivitas pelanggan melalui ketepatan solusi komponen.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Brand Support -->
+    <section aria-labelledby="brands-support-heading" class="bg-white rounded-xl border border-gray-200 p-8 mb-10 shadow-sm">
+      <h2 id="brands-support-heading" class="text-2xl font-bold text-secondary mb-2">
+        Brand yang Kami Dukung ({brands.length} Brand)
+      </h2>
+      <p class="text-gray-600 text-sm mb-6">
+        Kami melayani permintaan sourcing sparepart untuk berbagai merek alat berat dan material handling berikut:
+      </p>
+      <ul class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        {brands.map((brand) => (
+          <li class="h-20 bg-gray-50 border border-gray-200 rounded-xl overflow-hidden hover:border-primary transition">
+            {activeBrandSlugs.has(brand.slug) ? (
+              <a
+                href={`/brand/${brand.slug}/`}
+                aria-label={`Lihat halaman sourcing ${brand.name}`}
+                class="h-full w-full flex items-center justify-center p-4"
+              >
+                <img
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  width="140"
+                  height="56"
+                  loading="lazy"
+                  class="max-h-full max-w-full object-contain"
+                />
+              </a>
+            ) : (
+              <div class="h-full w-full flex items-center justify-center p-4">
+                <img
+                  src={brand.logo}
+                  alt={`Logo ${brand.name}`}
+                  width="140"
+                  height="56"
+                  loading="lazy"
+                  class="max-h-full max-w-full object-contain"
+                />
+              </div>
+            )}
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <!-- Internal Navigation -->
+    <section aria-labelledby="about-links-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+      <h2 id="about-links-heading" class="text-xl font-bold text-secondary mb-4">Jelajahi Lebih Lanjut</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="/produk/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Katalog Produk</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/brand/komatsu/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Sparepart Komatsu Jakarta</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/brand/mitsubishi/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Sparepart Mitsubishi Forklift</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/kontak/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Hubungi Kami</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>

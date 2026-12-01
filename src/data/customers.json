@@ -1,0 +1,105 @@
+{
+  "tiers": [
+    {
+      "tier": 1,
+      "title": "Klien Utama (Grup Bakrie)",
+      "statement": "Telah dipercaya lebih dari 2 tahun menjadi mitra pengadaan sparepart perusahaan-perusahaan Grup Bakrie",
+      "customers": [
+        {
+          "name": "Kutai Bara Nusantara",
+          "logo": "/assets/client/kutai.png",
+          "label": null
+        },
+        {
+          "name": "Ancara Logistics Indonesia",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "Ancara Coal Terminal",
+          "logo": "/assets/client/ancara.png",
+          "label": null
+        },
+        {
+          "name": "Ade Putra Tanrajeng",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "Guruh Putra Bersama",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "Borneo Petrol Servis",
+          "logo": null,
+          "label": "Afiliasi"
+        }
+      ]
+    },
+    {
+      "tier": 2,
+      "title": "Perusahaan Terkemuka",
+      "statement": null,
+      "customers": [
+        {
+          "name": "CLS (Cakrawala Langit Sejahtera)",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "BPP (PT Bara Prima Pratama)",
+          "logo": "/assets/client/bara.webp",
+          "label": null
+        }
+      ]
+    },
+    {
+      "tier": 3,
+      "title": "Customer Lainnya",
+      "statement": null,
+      "customers": [
+        {
+          "name": "Karya Buana Sejahtera",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "KaliraYa Sari",
+          "logo": "/assets/client/kaliraya.png",
+          "label": null
+        },
+        {
+          "name": "Timur Perkasa Mineralindo",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "Nusa Konstruksi Enjiniring",
+          "logo": "/assets/client/nusa.avif",
+          "label": null
+        },
+        {
+          "name": "Dirgantara Yudha Artha",
+          "logo": "/assets/client/dirgantara.svg",
+          "label": null
+        },
+        {
+          "name": "Sons Fairwise",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "CV Berkah Usaha Bersama",
+          "logo": null,
+          "label": null
+        },
+        {
+          "name": "PT Global Makara Teknik (GMT)",
+          "logo": "/assets/client/GMT.png",
+          "label": null
+        }
+      ]
+    }
+  ]
+}

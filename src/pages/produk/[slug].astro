@@ -19,10 +19,11 @@ export function getStaticPaths() {
 
 const { page } = Astro.props;
 const pageProducts = products.filter((p) => page.partCodes.includes(p.partCode));
-const isCategoryRoot = page.slug === page.categoryRootSlug;
+const isCategoryRoot = !page.categoryRootSlug || page.slug === page.categoryRootSlug;
 const relatedPages = catalogPages.filter(
   (p) => page.relatedSlugs.includes(p.slug) && p.slug !== page.categoryRootSlug
 );
+const relatedBrandSlug = 'relatedBrandSlug' in page ? page.relatedBrandSlug : null;
 const canonicalPath = `/produk/${page.slug}/`;
 
 const breadcrumbItems = isCategoryRoot
@@ -151,12 +152,21 @@ const itemListSchema = {
           <span>Semua Kategori Produk</span>
           <Icon name="chevron-right" class="h-4 w-4 text-primary" />
         </a>
-        {!isCategoryRoot && (
+        {!isCategoryRoot && page.categoryRootSlug && (
           <a
             href={`/produk/${page.categoryRootSlug}/`}
             class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
           >
             <span>Semua {page.categoryName}</span>
+            <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+          </a>
+        )}
+        {relatedBrandSlug && (
+          <a
+            href={`/brand/${relatedBrandSlug}/`}
+            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
+          >
+            <span>Halaman Brand {relatedBrandSlug === 'mitsubishi' ? 'Mitsubishi' : 'Komatsu'}</span>
             <Icon name="chevron-right" class="h-4 w-4 text-primary" />
           </a>
         )}

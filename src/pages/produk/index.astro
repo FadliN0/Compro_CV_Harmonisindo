@@ -7,6 +7,8 @@ import Icon, { type IconName } from '../../components/Icon.astro';
 import site from '../../data/site.json';
 import categories from '../../data/categories.json';
 import catalogPages from '../../data/catalogPages.json';
+import brandPages from '../../data/brandPages.json';
+import brands from '../../data/brands.json';
 
 const title = `Katalog Sparepart Alat Berat | ${site.companyName}`;
 const description = `Katalog kategori sparepart alat berat dan material handling ${site.companyName}: filters & consumables, ground engaging tools, material handling, engine parts, hydraulic, undercarriage, dan electrical.`;
@@ -30,10 +32,15 @@ const activeCategoryRoutes: Record<string, { href: string; ctaLabel: string }> =
     href: '/produk/ground-engaging-tools/',
     ctaLabel: 'Lihat Contoh Part GET',
   },
+  'material-handling': {
+    href: '/produk/spring-shock-bushing-forklift/',
+    ctaLabel: 'Lihat Contoh Part Forklift',
+  },
 };
 
 const filterPages = catalogPages.filter((p) => p.categorySlug === 'filters-consumables');
 const getPages = catalogPages.filter((p) => p.categorySlug === 'ground-engaging-tools');
+const mhPages = catalogPages.filter((p) => p.categorySlug === 'material-handling');
 
 const schema = {
   '@context': 'https://schema.org',
@@ -168,6 +175,85 @@ const schema = {
               </a>
             </li>
           ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="mh-pages-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+            <Icon name="layers" class="h-5 w-5" />
+          </div>
+          <h2 id="mh-pages-heading" class="text-2xl font-bold text-secondary">
+            Halaman Katalog Material Handling &amp; Forklift
+          </h2>
+        </div>
+        <p class="text-gray-600 text-sm mb-6">
+          Telusuri contoh part forklift dan material handling yang pernah kami supply:
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          {mhPages.map((page) => (
+            <li>
+              <a
+                href={`/produk/${page.slug}/`}
+                class="flex items-center justify-between rounded-xl border border-gray-200 p-4 hover:border-primary hover:bg-gray-50 transition group"
+              >
+                <div>
+                  <span class="font-bold text-secondary block group-hover:text-primary transition">{page.h1}</span>
+                  <span class="text-xs text-gray-500 mt-1 block">
+                    {page.partCodes.length} contoh part code
+                  </span>
+                </div>
+                <Icon name="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-primary transition" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="brand-pages-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+            <Icon name="shield-check" class="h-5 w-5" />
+          </div>
+          <h2 id="brand-pages-heading" class="text-2xl font-bold text-secondary">
+            Halaman Sourcing per Brand
+          </h2>
+        </div>
+        <p class="text-gray-600 text-sm mb-6">
+          Lihat kemampuan pengadaan dan contoh part yang pernah di-supply berdasarkan brand:
+        </p>
+        <ul class="grid sm:grid-cols-2 gap-4">
+          {brandPages.map((bp) => {
+            const meta = brands.find((b) => b.slug === bp.slug);
+            return (
+              <li>
+                <a
+                  href={`/brand/${bp.slug}/`}
+                  class="flex items-center justify-between gap-4 rounded-xl border border-gray-200 p-4 hover:border-primary hover:bg-gray-50 transition group"
+                >
+                  <div class="flex items-center gap-4">
+                    {meta && (
+                      <div class="h-12 w-24 rounded-lg bg-gray-50 border border-gray-100 p-2 flex items-center justify-center shrink-0">
+                        <img
+                          src={meta.logo}
+                          alt={`Logo ${meta.name}`}
+                          width="96"
+                          height="40"
+                          loading="lazy"
+                          class="max-h-full max-w-full object-contain"
+                        />
+                      </div>
+                    )}
+                    <div>
+                      <span class="font-bold text-secondary block group-hover:text-primary transition">{bp.h1}</span>
+                      <span class="text-xs text-gray-500 mt-0.5 block">Kemampuan sourcing &amp; contoh part</span>
+                    </div>
+                  </div>
+                  <Icon name="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-primary transition" />
+                </a>
+              </li>
+            );
+          })}
         </ul>
       </section>
     </div>

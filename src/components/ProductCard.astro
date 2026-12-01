@@ -2,6 +2,7 @@
 import WhatsAppCTA from './WhatsAppCTA.astro';
 import Icon from './Icon.astro';
 import site from '../data/site.json';
+import brandPages from '../data/brandPages.json';
 
 export interface ProductItem {
   partCode: string;
@@ -20,6 +21,9 @@ interface Props {
 }
 
 const { product } = Astro.props;
+const brandPage = product.brand
+  ? brandPages.find((b) => b.brandKey.toLowerCase() === product.brand!.toLowerCase())
+  : null;
 const waMessage = `Halo ${site.companyName}, saya ingin menanyakan ketersediaan dan penawaran ${product.partName} (Part Code: ${product.partCode}).`;
 ---
 
@@ -51,9 +55,18 @@ const waMessage = `Halo ${site.companyName}, saya ingin menanyakan ketersediaan 
           {product.partCode}
         </span>
         {product.brand && (
-          <span class="inline-block px-2.5 py-1 rounded-md bg-primary/15 text-secondary text-xs font-semibold">
-            Contoh brand: {product.brand}
-          </span>
+          brandPage ? (
+            <a
+              href={`/brand/${brandPage.slug}/`}
+              class="inline-block px-2.5 py-1 rounded-md bg-primary/15 text-secondary text-xs font-semibold hover:bg-primary transition"
+            >
+              Contoh brand: {product.brand}
+            </a>
+          ) : (
+            <span class="inline-block px-2.5 py-1 rounded-md bg-primary/15 text-secondary text-xs font-semibold">
+              Contoh brand: {product.brand}
+            </span>
+          )
         )}
       </div>
 

@@ -9,10 +9,10 @@ const { currentPath = Astro.url.pathname } = Astro.props;
 
 const navLinks = [
   { label: 'Beranda', href: '/' },
-  { label: 'Profil', href: '/#about' },
+  { label: 'Tentang Kami', href: '/tentang-kami/' },
   { label: 'Produk', href: '/produk/' },
-  { label: 'Klien', href: '/#clients' },
-  { label: 'Hubungi Kami', href: '/#contact', isCta: true },
+  { label: 'Klien', href: '/klien/' },
+  { label: 'Hubungi Kami', href: '/kontak/', isCta: true },
 ];
 
 const isCurrent = (href: string) => {

@@ -1,0 +1,162 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Breadcrumb from '../components/Breadcrumb.astro';
+import WhatsAppCTA from '../components/WhatsAppCTA.astro';
+import Icon from '../components/Icon.astro';
+import site from '../data/site.json';
+import customersData from '../data/customers.json';
+
+const allCustomers = customersData.tiers.flatMap((t) => t.customers);
+const title = `Klien & Mitra ${site.companyName} — Pertambangan, Konstruksi & Material Handling`;
+const description = `Daftar 16 perusahaan klien ${site.companyName} dalam 3 tier termasuk perusahaan-perusahaan Grup Bakrie, sektor pertambangan, konstruksi, dan industri di Indonesia.`;
+const canonicalPath = '/klien/';
+
+const clientsSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'CollectionPage',
+  name: `Klien ${site.companyName}`,
+  url: new URL(canonicalPath, site.website).toString(),
+  mainEntity: {
+    '@type': 'ItemList',
+    numberOfItems: allCustomers.length,
+    itemListElement: allCustomers.map((customer, idx) => ({
+      '@type': 'ListItem',
+      position: idx + 1,
+      item: {
+        '@type': 'Organization',
+        name: customer.name,
+      },
+    })),
+  },
+};
+---
+
+<BaseLayout
+  title={title}
+  description={description}
+  canonicalPath={canonicalPath}
+  schema={clientsSchema}
+>
+  <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <Breadcrumb
+      items={[
+        { label: 'Beranda', href: '/' },
+        { label: 'Klien' },
+      ]}
+    />
+
+    <header class="mb-12 max-w-3xl">
+      <p class="text-primary font-bold tracking-wide uppercase text-sm mb-2">Kepercayaan Klien</p>
+      <h1 class="text-3xl md:text-4xl font-extrabold text-secondary mb-4">
+        Klien &amp; Mitra {site.companyName}
+      </h1>
+      <p class="text-gray-600 leading-relaxed">
+        Berikut {allCustomers.length} perusahaan di sektor pertambangan, konstruksi, infrastruktur, dan industri yang telah memercayakan pengadaan sparepart alat berat dan material handling kepada kami.
+      </p>
+    </header>
+
+    <div class="space-y-12 mb-14">
+      {customersData.tiers.map((group) => (
+        <section aria-labelledby={`tier-${group.tier}-heading`}>
+          <div class="mb-6">
+            <span class="inline-block text-xs font-bold uppercase tracking-wider text-primary bg-primary/10 px-3 py-1 rounded-full mb-2">
+              Tier {group.tier}
+            </span>
+            <h2 id={`tier-${group.tier}-heading`} class="text-2xl font-bold text-secondary">
+              {group.title}
+            </h2>
+            {group.statement && (
+              <blockquote class="mt-4 rounded-xl border-l-4 border-primary bg-secondary text-white p-5 shadow-md flex items-start gap-3">
+                <Icon name="shield-check" class="h-6 w-6 text-primary mt-0.5" />
+                <p class="text-sm sm:text-base font-medium leading-relaxed">
+                  "{group.statement}"
+                </p>
+              </blockquote>
+            )}
+          </div>
+
+          <ul
+            class={
+              group.tier === 2
+                ? 'grid sm:grid-cols-2 gap-6'
+                : group.tier === 1
+                  ? 'grid sm:grid-cols-2 lg:grid-cols-3 gap-6'
+                  : 'grid sm:grid-cols-2 lg:grid-cols-4 gap-5'
+            }
+          >
+            {group.customers.map((customer) => (
+              <li class="bg-white rounded-xl border border-gray-200 p-6 shadow-sm hover:border-primary hover:shadow-md transition flex flex-col justify-between gap-4">
+                {customer.logo ? (
+                  <div class="h-20 flex items-center justify-center bg-gray-50 rounded-lg p-3 border border-gray-100">
+                    <img
+                      src={customer.logo}
+                      alt={`Logo ${customer.name}`}
+                      width="180"
+                      height="64"
+                      loading="lazy"
+                      class="max-h-full max-w-full object-contain"
+                    />
+                  </div>
+                ) : (
+                  <div class="h-20 flex items-center justify-center bg-gray-50 rounded-lg p-3 border border-gray-100 text-secondary/70">
+                    <Icon name="building" class="h-8 w-8 text-primary" />
+                  </div>
+                )}
+
+                <div class="flex items-start justify-between gap-2">
+                  <h3 class="font-bold text-secondary text-base leading-snug">
+                    {customer.name}
+                  </h3>
+                  {customer.label && (
+                    <span class="shrink-0 inline-block text-xs font-semibold px-2.5 py-0.5 rounded-full bg-primary/15 text-secondary border border-primary/30">
+                      {customer.label}
+                    </span>
+                  )}
+                </div>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
+    </div>
+
+    <!-- CTA Block -->
+    <section
+      aria-labelledby="partner-cta-heading"
+      class="bg-secondary text-white rounded-xl p-8 md:p-10 mb-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-6 shadow-xl"
+    >
+      <div class="max-w-2xl">
+        <h2 id="partner-cta-heading" class="text-2xl font-bold text-primary mb-2">
+          Butuh Mitra Pengadaan Sparepart untuk Proyek Anda?
+        </h2>
+        <p class="text-gray-300 text-sm md:text-base leading-relaxed">
+          Kirimkan daftar part code atau kebutuhan sparepart alat berat dan material handling perusahaan Anda melalui WhatsApp untuk pengecekan ketersediaan dan penawaran.
+        </p>
+      </div>
+      <WhatsAppCTA label="Tanyakan Ketersediaan via WhatsApp" variant="primary" class="shrink-0" />
+    </section>
+
+    <!-- Internal Navigation -->
+    <section aria-labelledby="clients-links-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+      <h2 id="clients-links-heading" class="text-xl font-bold text-secondary mb-4">Jelajahi Lebih Lanjut</h2>
+      <div class="flex flex-wrap gap-3">
+        <a href="/produk/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Katalog Produk</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/tentang-kami/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Tentang Kami</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/brand/komatsu/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Sparepart Komatsu Jakarta</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+        <a href="/kontak/" class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition">
+          <span>Hubungi Kami</span>
+          <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+        </a>
+      </div>
+    </section>
+  </div>
+</BaseLayout>
