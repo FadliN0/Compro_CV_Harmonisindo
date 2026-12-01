@@ -1,6 +1,6 @@
 {
   // Konfigurasi Cloudflare Workers (Static Assets) untuk output statis Astro
-  "name": "harmonisindo-website",
+  "name": "compro-cv-harmonisindo",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./dist",
