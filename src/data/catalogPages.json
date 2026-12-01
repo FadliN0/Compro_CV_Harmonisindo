@@ -528,5 +528,153 @@
         "answer": "Klik tombol Tanyakan Ketersediaan via WhatsApp dengan menyertakan part code 2345A052, jumlah kebutuhan, dan alamat tujuan pengiriman."
       }
     ]
+  },
+  {
+    "slug": "engine-parts",
+    "categorySlug": "engine-parts",
+    "categoryName": "Engine Parts",
+    "categoryRootSlug": "engine-parts",
+    "categoryImage": "/assets/product/engine.jpg",
+    "categoryImageAlt": "Ilustrasi Engine Parts Alat Berat",
+    "h1": "Engine Parts Alat Berat",
+    "title": "Engine Parts Alat Berat — Sourcing Komponen Mesin Jakarta | CV Harmonisindo Jaya Part",
+    "description": "Layanan pengadaan (sourcing) engine parts alat berat di Jakarta: komponen mesin utama, turbocharger, dan suku cadang sistem pembakaran dalam opsi genuine & OEM. Tanyakan ketersediaan via WhatsApp.",
+    "intro": "CV Harmonisindo Jaya Part melayani pengadaan (sourcing) engine parts alat berat yang mencakup komponen mesin utama, turbocharger, dan suku cadang sistem pembakaran untuk sektor konstruksi, pertambangan, serta oil & gas. Kirimkan part code mesin Anda melalui WhatsApp agar tim kami bantu mencarikan dalam pilihan genuine maupun non-genuine/OEM.",
+    "partCodes": [],
+    "relatedSlugs": [
+      "filter",
+      "hydraulic",
+      "undercarriage",
+      "electrical"
+    ],
+    "faqs": [
+      {
+        "question": "Bagaimana cara meminta pengadaan engine parts jika part code belum tercantum di halaman ini?",
+        "answer": "Kirimkan part code dari parts book mesin atau foto label komponen lama Anda melalui WhatsApp. Sebagai distributor sourcing, kami membantu mencarikan komponen mesin sesuai permintaan Anda."
+      },
+      {
+        "question": "Apakah CV Harmonisindo Jaya Part menyimpan stok tetap untuk engine parts?",
+        "answer": "Tidak. Kami beroperasi sebagai vendor sourcing tanpa gudang stok tetap, sehingga ketersediaan dan estimasi pengadaan selalu kami cek terbaru saat permintaan masuk via WhatsApp."
+      },
+      {
+        "question": "Apakah melayani opsi genuine dan non-genuine/OEM untuk komponen mesin?",
+        "answer": "Ya, kami melayani permintaan pengadaan genuine maupun non-genuine/OEM dari berbagai brand sesuai spesifikasi unit Anda."
+      },
+      {
+        "question": "Bagaimana cara mengecek penawaran harga dan area pengiriman?",
+        "answer": "Kirimkan part code, jumlah kebutuhan, dan lokasi tujuan Anda melalui WhatsApp agar tim kami mengirimkan konfirmasi ketersediaan, penawaran, dan estimasi pengiriman."
+      }
+    ]
+  },
+  {
+    "slug": "hydraulic",
+    "categorySlug": "hydraulic",
+    "categoryName": "Hydraulic",
+    "categoryRootSlug": "hydraulic",
+    "categoryImage": "/assets/product/Hydraulic-system.webp",
+    "categoryImageAlt": "Ilustrasi Sistem Hydraulic Alat Berat",
+    "h1": "Sparepart Hydraulic Alat Berat",
+    "title": "Sparepart Hydraulic Alat Berat — Sourcing Pompa, Hose & Cylinder Jakarta | CV Harmonisindo Jaya Part",
+    "description": "Layanan pengadaan (sourcing) sparepart hydraulic alat berat di Jakarta: pompa hidrolik, hose, seal, dan silinder sistem hidrolik dalam opsi genuine & OEM. Tanyakan ketersediaan via WhatsApp.",
+    "intro": "CV Harmonisindo Jaya Part melayani pengadaan (sourcing) sparepart sistem hydraulic alat berat meliputi pompa hidrolik, hose, seal, dan silinder untuk menunjang performa kerja excavator, bulldozer, maupun unit industri lainnya. Kirimkan part code kebutuhan hidrolik Anda via WhatsApp untuk pengecekan ketersediaan.",
+    "partCodes": [],
+    "relatedSlugs": [
+      "engine-parts",
+      "undercarriage",
+      "electrical",
+      "filter"
+    ],
+    "faqs": [
+      {
+        "question": "Bagaimana cara mencocokkan part code komponen hydraulic yang dibutuhkan?",
+        "answer": "Kirimkan part code dari katalog unit atau spesifikasi komponen lama melalui WhatsApp agar tim kami membantu pengecekan kecocokan dan mencarikan opsi penggantinya."
+      },
+      {
+        "question": "Apakah bisa meminta brand tertentu untuk komponen sistem hidrolik?",
+        "answer": "Bisa. Sebagai distributor sourcing tanpa stok tetap, kami mencarikan komponen dari berbagai brand sesuai permintaan customer — silakan tanyakan ketersediaan via WhatsApp."
+      },
+      {
+        "question": "Apakah melayani pilihan genuine dan non-genuine/OEM?",
+        "answer": "Ya, kami melayani pengadaan opsi genuine maupun non-genuine/OEM sesuai standar pemeliharaan armada Anda."
+      },
+      {
+        "question": "Bagaimana cara menanyakan penawaran dan area pengiriman?",
+        "answer": "Hubungi kami melalui WhatsApp dengan menyertakan part code, jumlah kebutuhan, dan lokasi tujuan untuk informasi penawaran serta pengiriman."
+      }
+    ]
+  },
+  {
+    "slug": "undercarriage",
+    "categorySlug": "undercarriage",
+    "categoryName": "Undercarriage",
+    "categoryRootSlug": "undercarriage",
+    "categoryImage": "/assets/product/undercarriage.webp",
+    "categoryImageAlt": "Ilustrasi Undercarriage Alat Berat",
+    "h1": "Sparepart Undercarriage Alat Berat",
+    "title": "Sparepart Undercarriage Alat Berat — Sourcing Track Link, Roller & Sprocket Jakarta | CV Harmonisindo Jaya Part",
+    "description": "Layanan pengadaan (sourcing) sparepart undercarriage alat berat di Jakarta: track link, roller, sprocket, idler, dan komponen kaki-kaki dalam opsi genuine & OEM. Tanyakan ketersediaan via WhatsApp.",
+    "intro": "CV Harmonisindo Jaya Part melayani pengadaan (sourcing) komponen undercarriage alat berat seperti track link, roller, sprocket, idler, dan komponen kaki-kaki lainnya untuk medan kerja konstruksi maupun pertambangan. Kirimkan part code kebutuhan undercarriage Anda via WhatsApp untuk pengecekan ketersediaan.",
+    "partCodes": [],
+    "relatedSlugs": [
+      "ground-engaging-tools",
+      "engine-parts",
+      "hydraulic",
+      "electrical"
+    ],
+    "faqs": [
+      {
+        "question": "Bagaimana cara meminta pengadaan komponen undercarriage?",
+        "answer": "Kirimkan part code track link, roller, sprocket, idler, atau komponen kaki-kaki lain yang Anda cari melalui WhatsApp agar tim kami membantu mencarikan ketersediaannya."
+      },
+      {
+        "question": "Apakah CV Harmonisindo Jaya Part melayani sourcing untuk berbagai brand alat berat?",
+        "answer": "Ya. Kami bekerja sebagai vendor sourcing tanpa stok tetap dan melayani permintaan berbagai brand sesuai kebutuhan unit Anda."
+      },
+      {
+        "question": "Apakah melayani pilihan genuine dan non-genuine/OEM?",
+        "answer": "Ya, sebutkan preferensi genuine atau non-genuine/OEM saat mengirim permintaan penawaran melalui WhatsApp."
+      },
+      {
+        "question": "Bagaimana cara mengecek estimasi dan area pengiriman komponen undercarriage?",
+        "answer": "Sertakan lokasi tujuan pengiriman beserta jumlah kebutuhan saat menghubungi kami via WhatsApp untuk konfirmasi area dan estimasi kirim."
+      }
+    ]
+  },
+  {
+    "slug": "electrical",
+    "categorySlug": "electrical",
+    "categoryName": "Electrical",
+    "categoryRootSlug": "electrical",
+    "categoryImage": "/assets/product/alternator.jpg",
+    "categoryImageAlt": "Ilustrasi Komponen Electrical Alat Berat",
+    "h1": "Sparepart Electrical Alat Berat",
+    "title": "Sparepart Electrical Alat Berat — Sourcing Alternator, Starter & Sensor Jakarta | CV Harmonisindo Jaya Part",
+    "description": "Layanan pengadaan (sourcing) sparepart electrical alat berat di Jakarta: alternator, starter, sensor, lampu kerja, dan komponen kelistrikan dalam opsi genuine & OEM. Tanyakan ketersediaan via WhatsApp.",
+    "intro": "CV Harmonisindo Jaya Part melayani pengadaan (sourcing) komponen electrical alat berat mencakup alternator, starter, sensor, lampu kerja, dan perangkat kelistrikan unit lainnya. Kirimkan part code komponen kelistrikan yang Anda butuhkan via WhatsApp untuk pengecekan ketersediaan.",
+    "partCodes": [],
+    "relatedSlugs": [
+      "engine-parts",
+      "hydraulic",
+      "undercarriage",
+      "filter"
+    ],
+    "faqs": [
+      {
+        "question": "Bagaimana cara memastikan kecocokan komponen electrical seperti alternator, starter, atau sensor?",
+        "answer": "Kirimkan part code yang tertera pada komponen lama atau katalog unit Anda melalui WhatsApp agar tim kami bantu mencocokkan spesifikasi dan ketersediaannya."
+      },
+      {
+        "question": "Apakah bisa meminta brand tertentu untuk sparepart electrical?",
+        "answer": "Bisa. Sebagai distributor sourcing tanpa stok gudang tetap, kami membantu mencarikan komponen kelistrikan dari berbagai brand sesuai permintaan — silakan tanyakan ketersediaan via WhatsApp."
+      },
+      {
+        "question": "Apakah melayani opsi genuine dan non-genuine/OEM?",
+        "answer": "Ya, kami melayani permintaan pengadaan opsi genuine maupun non-genuine/OEM sesuai kebutuhan unit Anda."
+      },
+      {
+        "question": "Bagaimana cara meminta penawaran harga dan konfirmasi pengiriman?",
+        "answer": "Klik tombol Tanyakan Ketersediaan via WhatsApp dengan menyebutkan part code, jumlah kebutuhan, dan lokasi tujuan pengiriman Anda."
+      }
+    ]
   }
 ]

@@ -2,7 +2,6 @@
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Breadcrumb from '../../components/Breadcrumb.astro';
 import SourcingNotice from '../../components/SourcingNotice.astro';
-import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
 import Icon, { type IconName } from '../../components/Icon.astro';
 import site from '../../data/site.json';
 import categories from '../../data/categories.json';
@@ -36,11 +35,30 @@ const activeCategoryRoutes: Record<string, { href: string; ctaLabel: string }> =
     href: '/produk/spring-shock-bushing-forklift/',
     ctaLabel: 'Lihat Contoh Part Forklift',
   },
+  'engine-parts': {
+    href: '/produk/engine-parts/',
+    ctaLabel: 'Lihat Kategori Engine Parts',
+  },
+  hydraulic: {
+    href: '/produk/hydraulic/',
+    ctaLabel: 'Lihat Kategori Hydraulic',
+  },
+  undercarriage: {
+    href: '/produk/undercarriage/',
+    ctaLabel: 'Lihat Kategori Undercarriage',
+  },
+  electrical: {
+    href: '/produk/electrical/',
+    ctaLabel: 'Lihat Kategori Electrical',
+  },
 };
 
 const filterPages = catalogPages.filter((p) => p.categorySlug === 'filters-consumables');
 const getPages = catalogPages.filter((p) => p.categorySlug === 'ground-engaging-tools');
 const mhPages = catalogPages.filter((p) => p.categorySlug === 'material-handling');
+const otherCategoryPages = catalogPages.filter((p) =>
+  ['engine-parts', 'hydraulic', 'undercarriage', 'electrical'].includes(p.slug)
+);
 
 const schema = {
   '@context': 'https://schema.org',
@@ -91,22 +109,13 @@ const schema = {
                 <h3 class="text-xl font-bold text-secondary mb-2">{cat.name}</h3>
                 <p class="text-sm text-gray-600 leading-relaxed">{cat.description}</p>
               </div>
-              {activeRoute ? (
-                <a
-                  href={activeRoute.href}
-                  class="btn-interactive inline-flex items-center justify-center gap-2 rounded-lg bg-secondary text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary hover:text-secondary"
-                >
-                  <span>{activeRoute.ctaLabel}</span>
-                  <Icon name="arrow-right" class="h-4 w-4" />
-                </a>
-              ) : (
-                <WhatsAppCTA
-                  label="Tanyakan Ketersediaan via WhatsApp"
-                  message={`Halo ${site.companyName}, saya ingin menanyakan ketersediaan sparepart kategori ${cat.name}.`}
-                  variant="secondary"
-                  class="w-full text-xs sm:text-sm py-2.5 px-4"
-                />
-              )}
+              <a
+                href={activeRoute.href}
+                class="btn-interactive inline-flex items-center justify-center gap-2 rounded-lg bg-secondary text-white px-4 py-2.5 text-sm font-semibold hover:bg-primary hover:text-secondary"
+              >
+                <span>{activeRoute.ctaLabel}</span>
+                <Icon name="arrow-right" class="h-4 w-4" />
+              </a>
             </div>
           );
         })}
@@ -202,6 +211,36 @@ const schema = {
                   <span class="text-xs text-gray-500 mt-1 block">
                     {page.partCodes.length} contoh part code
                   </span>
+                </div>
+                <Icon name="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-primary transition" />
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+
+      <section aria-labelledby="other-cat-heading" class="bg-white rounded-xl border border-gray-200 p-8 shadow-sm">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-10 h-10 rounded-lg bg-primary/15 text-primary flex items-center justify-center">
+            <Icon name="cog" class="h-5 w-5" />
+          </div>
+          <h2 id="other-cat-heading" class="text-2xl font-bold text-secondary">
+            Halaman Kategori Sourcing Lainnya
+          </h2>
+        </div>
+        <p class="text-gray-600 text-sm mb-6">
+          Ajukan part code komponen engine, hydraulic, undercarriage, atau electrical sesuai kebutuhan unit Anda:
+        </p>
+        <ul class="grid sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {otherCategoryPages.map((page) => (
+            <li>
+              <a
+                href={`/produk/${page.slug}/`}
+                class="flex items-center justify-between rounded-xl border border-gray-200 p-4 hover:border-primary hover:bg-gray-50 transition group"
+              >
+                <div>
+                  <span class="font-bold text-secondary block group-hover:text-primary transition">{page.categoryName}</span>
+                  <span class="text-xs text-gray-500 mt-1 block">Sourcing by part code</span>
                 </div>
                 <Icon name="chevron-right" class="h-5 w-5 text-gray-400 group-hover:text-primary transition" />
               </a>

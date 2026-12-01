@@ -7,6 +7,8 @@ import WhatsAppCTA from '../../components/WhatsAppCTA.astro';
 import Faq from '../../components/Faq.astro';
 import Icon from '../../components/Icon.astro';
 import site from '../../data/site.json';
+import brands from '../../data/brands.json';
+import brandPages from '../../data/brandPages.json';
 import products from '../../data/products.json';
 import catalogPages from '../../data/catalogPages.json';
 
@@ -19,11 +21,15 @@ export function getStaticPaths() {
 
 const { page } = Astro.props;
 const pageProducts = products.filter((p) => page.partCodes.includes(p.partCode));
+const hasProducts = pageProducts.length > 0;
 const isCategoryRoot = !page.categoryRootSlug || page.slug === page.categoryRootSlug;
 const relatedPages = catalogPages.filter(
   (p) => page.relatedSlugs.includes(p.slug) && p.slug !== page.categoryRootSlug
 );
 const relatedBrandSlug = 'relatedBrandSlug' in page ? page.relatedBrandSlug : null;
+const categoryImage = 'categoryImage' in page ? page.categoryImage : null;
+const categoryImageAlt = 'categoryImageAlt' in page ? page.categoryImageAlt : page.h1;
+const activeBrandSlugs = new Set(brandPages.map((b) => b.slug));
 const canonicalPath = `/produk/${page.slug}/`;
 
 const breadcrumbItems = isCategoryRoot
@@ -39,43 +45,58 @@ const breadcrumbItems = isCategoryRoot
       { label: page.h1 },
     ];
 
-const orderWaMessage = `Halo ${site.companyName}, saya ingin menanyakan ketersediaan dan penawaran untuk ${page.h1} (${page.partCodes.join(', ')}).`;
+const orderWaMessage = hasProducts
+  ? `Halo ${site.companyName}, saya ingin menanyakan ketersediaan dan penawaran untuk ${page.h1} (${page.partCodes.join(', ')}).`
+  : `Halo ${site.companyName}, saya ingin menanyakan ketersediaan dan pengadaan ${page.h1}.`;
 
 // Note: No `availability` property in Offer schema — company is a sourcing distributor without fixed stock.
-const itemListSchema = {
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  name: page.h1,
-  url: new URL(canonicalPath, site.website).toString(),
-  numberOfItems: pageProducts.length,
-  itemListElement: pageProducts.map((product, idx) => ({
-    '@type': 'ListItem',
-    position: idx + 1,
-    item: {
-      '@type': 'Product',
-      name: product.displayName,
-      sku: product.partCode,
-      mpn: product.partCode,
-      ...(product.brand
-        ? { brand: { '@type': 'Brand', name: product.brand } }
-        : {}),
-      offers: {
-        '@type': 'Offer',
-        seller: {
-          '@type': 'Organization',
-          name: site.companyName,
+const pageSchema = hasProducts
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'ItemList',
+      name: page.h1,
+      url: new URL(canonicalPath, site.website).toString(),
+      numberOfItems: pageProducts.length,
+      itemListElement: pageProducts.map((product, idx) => ({
+        '@type': 'ListItem',
+        position: idx + 1,
+        item: {
+          '@type': 'Product',
+          name: product.displayName,
+          sku: product.partCode,
+          mpn: product.partCode,
+          ...(product.brand
+            ? { brand: { '@type': 'Brand', name: product.brand } }
+            : {}),
+          offers: {
+            '@type': 'Offer',
+            seller: {
+              '@type': 'Organization',
+              name: site.companyName,
+            },
+          },
         },
+      })),
+    }
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'CollectionPage',
+      name: page.h1,
+      description: page.description,
+      url: new URL(canonicalPath, site.website).toString(),
+      provider: {
+        '@type': 'Organization',
+        name: site.companyName,
+        url: site.website,
       },
-    },
-  })),
-};
+    };
 ---
 
 <BaseLayout
   title={page.title}
   description={page.description}
   canonicalPath={canonicalPath}
-  schema={itemListSchema}
+  schema={pageSchema}
 >
   <div class="pt-28 pb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
     <Breadcrumb items={breadcrumbItems} />
@@ -94,19 +115,66 @@ const itemListSchema = {
     </header>
 
     <!-- Catatan Sourcing Standar -->
-    <SourcingNotice context="product" />
+    <SourcingNotice context={hasProducts ? 'product' : 'catalog'} />
 
-    <!-- 2. Daftar Contoh Part -->
-    <section aria-labelledby="parts-list-heading" class="mb-14">
-      <h2 id="parts-list-heading" class="text-2xl font-bold text-secondary mb-6">
-        Contoh Part yang Pernah Di-Supply ({pageProducts.length})
-      </h2>
-      <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {pageProducts.map((product) => (
-          <ProductCard product={product} />
-        ))}
-      </div>
-    </section>
+    <!-- 2. Daftar Contoh Part atau Blok Sourcing Kategori -->
+    {hasProducts ? (
+      <section aria-labelledby="parts-list-heading" class="mb-14">
+        <h2 id="parts-list-heading" class="text-2xl font-bold text-secondary mb-6">
+          Contoh Part yang Pernah Di-Supply ({pageProducts.length})
+        </h2>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          {pageProducts.map((product) => (
+            <ProductCard product={product} />
+          ))}
+        </div>
+      </section>
+    ) : (
+      <section aria-labelledby="category-sourcing-heading" class="mb-14 grid lg:grid-cols-5 gap-8 items-center bg-white rounded-xl border border-gray-200 p-6 md:p-8 shadow-sm">
+        {categoryImage && (
+          <div class="lg:col-span-2 aspect-[4/3] bg-gray-50 rounded-xl border border-gray-100 flex items-center justify-center p-4 overflow-hidden">
+            <img
+              src={categoryImage}
+              alt={categoryImageAlt}
+              width="600"
+              height="450"
+              class="w-full h-full object-contain"
+            />
+          </div>
+        )}
+        <div class={categoryImage ? 'lg:col-span-3 space-y-5' : 'lg:col-span-5 space-y-5'}>
+          <h2 id="category-sourcing-heading" class="text-2xl font-bold text-secondary">
+            Layanan Sourcing {page.categoryName} Sesuai Part Code Anda
+          </h2>
+          <p class="text-gray-600 text-sm sm:text-base leading-relaxed">
+            Daftar contoh part code spesifik untuk kategori <strong>{page.categoryName}</strong> sedang dalam tahap pendataan. Anda tetap dapat langsung mengirimkan part number atau foto label komponen yang dibutuhkan — tim kami siap membantu mencarikan opsi genuine maupun non-genuine/OEM.
+          </p>
+          <div>
+            <p class="text-xs font-bold uppercase tracking-wider text-gray-500 mb-3">
+              Brand yang Kami Dukung ({brands.length} Brand)
+            </p>
+            <ul class="flex flex-wrap gap-2">
+              {brands.map((brand) => (
+                <li>
+                  {activeBrandSlugs.has(brand.slug) ? (
+                    <a
+                      href={`/brand/${brand.slug}/`}
+                      class="inline-block px-3 py-1 rounded-md bg-primary/15 text-secondary text-xs font-semibold hover:bg-primary transition"
+                    >
+                      {brand.name}
+                    </a>
+                  ) : (
+                    <span class="inline-block px-3 py-1 rounded-md bg-gray-100 text-gray-700 text-xs font-medium">
+                      {brand.name}
+                    </span>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </section>
+    )}
 
     <!-- 3. Blok Cara Memesan -->
     <section
@@ -128,7 +196,9 @@ const itemListSchema = {
           Cara Memesan {page.h1}
         </h2>
         <p class="text-gray-300 text-sm md:text-base leading-relaxed">
-          Kirimkan part code ({page.partCodes.join(', ')}) atau nomor part lain yang Anda cari beserta jumlah kebutuhan dan preferensi brand (genuine atau non-genuine/OEM). Tim kami akan membantu mengecek ketersediaan dan menyiapkan penawaran.
+          {hasProducts
+            ? `Kirimkan part code (${page.partCodes.join(', ')}) atau nomor part lain yang Anda cari beserta jumlah kebutuhan dan preferensi brand (genuine atau non-genuine/OEM). Tim kami akan membantu mengecek ketersediaan dan menyiapkan penawaran.`
+            : `Kirimkan part code ${page.categoryName} dari parts book unit Anda beserta jumlah kebutuhan dan preferensi genuine atau non-genuine/OEM via WhatsApp. Tim kami akan membantu mengecek ketersediaan dan menyiapkan penawaran.`}
         </p>
       </div>
       <WhatsAppCTA
@@ -142,7 +212,7 @@ const itemListSchema = {
     <!-- 4. Internal Link ke Kategori Induk & Halaman Terkait -->
     <section aria-labelledby="related-pages-heading" class="bg-white rounded-xl border border-gray-200 p-8 mb-6 shadow-sm">
       <h2 id="related-pages-heading" class="text-xl font-bold text-secondary mb-4">
-        Kategori &amp; Halaman {page.categoryName} Terkait
+        Kategori &amp; Halaman Terkait
       </h2>
       <div class="flex flex-wrap gap-3">
         <a
@@ -179,6 +249,15 @@ const itemListSchema = {
             <Icon name="chevron-right" class="h-4 w-4 text-primary" />
           </a>
         ))}
+        {!hasProducts && (
+          <a
+            href="/kontak/"
+            class="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:border-primary hover:text-secondary hover:bg-gray-50 transition"
+          >
+            <span>Hubungi Kami</span>
+            <Icon name="chevron-right" class="h-4 w-4 text-primary" />
+          </a>
+        )}
       </div>
     </section>
 
