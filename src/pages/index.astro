@@ -9,9 +9,14 @@ import customersData from '../data/customers.json';
 import showcase from '../data/showcase.json';
 
 const activeBrandSlugs = new Set(brandPages.map((b) => b.slug));
+const seenLogos = new Set<string>();
 const featuredClients = customersData.tiers
   .flatMap((t) => t.customers)
-  .filter((c): c is { name: string; logo: string; label: string | null } => Boolean(c.logo));
+  .filter((c): c is { name: string; monogram: string; logo: string; label: string | null } => {
+    if (!c.logo || seenLogos.has(c.logo)) return false;
+    seenLogos.add(c.logo);
+    return true;
+  });
 ---
 
 <BaseLayout

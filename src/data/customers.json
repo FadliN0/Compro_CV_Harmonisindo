@@ -6,32 +6,38 @@
       "statement": "Telah dipercaya lebih dari 2 tahun menjadi mitra pengadaan sparepart perusahaan-perusahaan Grup Bakrie",
       "customers": [
         {
-          "name": "Kutai Bara Nusantara",
+          "name": "PT. Kutai Bara Nusantara",
+          "monogram": "KBN",
           "logo": "/assets/client/kutai.png",
           "label": null
         },
         {
-          "name": "Ancara Logistics Indonesia",
-          "logo": null,
-          "label": null
-        },
-        {
-          "name": "Ancara Coal Terminal",
+          "name": "PT. Ancara Logistics Indonesia",
+          "monogram": "ALI",
           "logo": "/assets/client/ancara.png",
           "label": null
         },
         {
-          "name": "Ade Putra Tanrajeng",
-          "logo": null,
+          "name": "PT. Ancara Coal Terminal",
+          "monogram": "ACT",
+          "logo": "/assets/client/act.png",
           "label": null
         },
         {
-          "name": "Guruh Putra Bersama",
-          "logo": null,
+          "name": "PT. Ade Putra Tanrajeng",
+          "monogram": "APT",
+          "logo": "/assets/client/apt.png",
           "label": null
         },
         {
-          "name": "Borneo Petrol Servis",
+          "name": "PT. Guruh Putra Bersama",
+          "monogram": "GPB",
+          "logo": "/assets/client/gpb.png",
+          "label": null
+        },
+        {
+          "name": "PT. Borneo Petrol Servis",
+          "monogram": "BPS",
           "logo": null,
           "label": "Afiliasi"
         }
@@ -43,12 +49,14 @@
       "statement": null,
       "customers": [
         {
-          "name": "CLS (Cakrawala Langit Sejahtera)",
-          "logo": null,
+          "name": "PT. CLS (Cakrawala Langit Sejahtera)",
+          "monogram": "CLS",
+          "logo": "/assets/client/cls.png",
           "label": null
         },
         {
-          "name": "BPP (PT Bara Prima Pratama)",
+          "name": "PT. BPP (PT Bara Prima Pratama)",
+          "monogram": "BPP",
           "logo": "/assets/client/bara.webp",
           "label": null
         }
@@ -60,42 +68,50 @@
       "statement": null,
       "customers": [
         {
-          "name": "Karya Buana Sejahtera",
+          "name": "PT. Karya Buana Sejahtera",
+          "monogram": "KBS",
           "logo": null,
           "label": null
         },
         {
-          "name": "KaliraYa Sari",
+          "name": "PT. KaliraYa Sari",
+          "monogram": "KRS",
           "logo": "/assets/client/kaliraya.png",
           "label": null
         },
         {
-          "name": "Timur Perkasa Mineralindo",
-          "logo": null,
+          "name": "PT. Timur Perkasa Mineralindo",
+          "monogram": "TPM",
+          "logo": "/assets/client/tpm.jfif",
           "label": null
         },
         {
-          "name": "Nusa Konstruksi Enjiniring",
+          "name": "PT. Nusa Konstruksi Enjiniring",
+          "monogram": "NKE",
           "logo": "/assets/client/nusa.avif",
           "label": null
         },
         {
-          "name": "Dirgantara Yudha Artha",
+          "name": "PT. Dirgantara Yudha Artha",
+          "monogram": "DYA",
           "logo": "/assets/client/dirgantara.svg",
           "label": null
         },
         {
-          "name": "Sons Fairwise",
+          "name": "PT. Sons Fairwise",
+          "monogram": "SF",
           "logo": null,
           "label": null
         },
         {
           "name": "CV Berkah Usaha Bersama",
+          "monogram": "BUB",
           "logo": null,
           "label": null
         },
         {
           "name": "PT Global Makara Teknik (GMT)",
+          "monogram": "GMT",
           "logo": "/assets/client/GMT.png",
           "label": null
         }
